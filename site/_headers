@@ -4,3 +4,6 @@
   Cache-Control: public, max-age=0, must-revalidate
 /downloads/*
   Content-Disposition: inline
+/downloads/1102tools-prompt-guide.pdf
+  Content-Disposition: inline
+  Cache-Control: public, max-age=0, must-revalidate

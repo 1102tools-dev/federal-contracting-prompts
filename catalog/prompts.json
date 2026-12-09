@@ -1,6 +1,6 @@
 {
-  "edition": "October 2026",
-  "date": "2026-10-10",
+  "edition": "December 2026",
+  "date": "2026-12-09",
   "title": "1102tools MCP Prompt Guide",
   "servers": [
     {
@@ -387,11 +387,12 @@
       "id": "p08",
       "title": "Sources sought and RFIs",
       "category": "catching-opportunities",
-      "text": "Find sources sought notices under NAICS [NAICS] from the last 60 days, then separately search notice titles for RFI. Identify the returned notice types and flag response deadlines within two weeks. If I supply PSC [PSC], run a separate PSC search, merge the results, and deduplicate by notice ID. Identify limits or missing pages instead of treating a partial search as complete.",
+      "text": "Find active and archived sources sought notices under NAICS [NAICS] from the last 60 days, then separately search notice titles for RFI. Identify the returned notice types and flag response deadlines within two weeks. If I supply PSC [PSC], run a separate PSC search, merge the results, and deduplicate by notice ID. Identify limits or missing pages instead of treating a partial search as complete.",
       "mcps": [
         "sam"
       ],
-      "in_pdf": true
+      "in_pdf": true,
+      "sam_edition_note": "Hosted SAM.gov includes 3 years of archived notices after the 15-day post-deadline active cutoff; Local full queries live SAM.gov APIs."
     },
     {
       "id": "p09",
@@ -407,21 +408,45 @@
       "id": "p10",
       "title": "Fresh award notices",
       "category": "catching-opportunities",
-      "text": "Find contract award notices under NAICS [NAICS] posted to SAM.gov in the last [N] days. Show the winner, reported amount, award date, posting date, notice ID, and source link where available. Keep missing amounts or dates marked as missing. If few results appear, report the search coverage and offer a wider window; do not infer that no awards occurred or assume every award posts immediately.",
+      "text": "Find active and archived contract award notices under NAICS [NAICS] posted to SAM.gov in the last [N] days. Show the winner, reported amount, award date, posting date, notice ID, and source link where available. Keep missing amounts or dates marked as missing. If few results appear, report the search coverage and offer a wider window; do not infer that no awards occurred or assume every award posts immediately.",
       "mcps": [
         "sam"
       ],
-      "in_pdf": true
+      "in_pdf": true,
+      "sam_edition_note": "Hosted SAM.gov searches active award notices plus 3 years of archived award notices past SAM.gov's 30-day active window; Local full also queries contract award records."
     },
     {
       "id": "p11",
       "title": "One agency's postings",
       "category": "catching-opportunities",
-      "text": "Find current SAM.gov notices for NAICS [NAICS] posted in the last 90 days by [AGENCY]. Show title, agency path, notice type, posting date, response deadline, and SAM.gov link, including postings with past deadlines. List the department, sub-tier, and office names matched by the agency filter; command names may miss subordinate field offices.",
+      "text": "Find active and archived SAM.gov notices for NAICS [NAICS] posted in the last 90 days by [AGENCY]. Show title, agency path, notice type, status (active or archived), posting date, response deadline, and SAM.gov link, including postings with past deadlines. List the department, sub-tier, and office names matched by the agency filter; command names may miss subordinate field offices.",
       "mcps": [
         "sam"
       ],
-      "in_pdf": true
+      "in_pdf": true,
+      "sam_edition_note": "Hosted SAM.gov retains 3 years of archived notices so 90-day lookbacks include closed postings that aged out of active search."
+    },
+    {
+      "id": "p58",
+      "title": "Track down a delayed buy from an old Sources Sought",
+      "category": "catching-opportunities",
+      "text": "Search active and archived SAM.gov Sources Sought and Presolicitation notices under NAICS [NAICS] matching [TOPIC] posted between 3 and 24 months ago. For the strongest matches, pull each notice and check whether a later Solicitation or Award Notice appeared under the same solicitation number. Flag requirements where market research closed and archived with no solicitation yet, showing posting date, closing date, office, set-aside, and SAM.gov link. Note that an agency may re-number a solicitation when the RFP drops.",
+      "mcps": [
+        "sam"
+      ],
+      "in_pdf": true,
+      "sam_edition_note": "Hosted SAM.gov searches 3 years of archived notices across titles and full descriptions; Local full does not include the 3-year notice archive."
+    },
+    {
+      "id": "p59",
+      "title": "Full lifecycle and edit trail for one solicitation",
+      "category": "catching-opportunities",
+      "text": "Retrieve solicitation [SOLICITATION NUMBER] from SAM.gov, including both active and archived notices under that solicitation number. List every stage in chronological order, from Sources Sought and Presolicitation through Solicitation, amendments, and Award Notice, with dates, set-aside, and summary of changes. Report any logged daily edits to response deadlines, set-asides, or descriptions, and note that attachments live on the linked SAM.gov page.",
+      "mcps": [
+        "sam"
+      ],
+      "in_pdf": true,
+      "sam_edition_note": "Hosted SAM.gov links active and 3-year archived notices under the same solicitation number and logs daily in-place edits going forward."
     },
     {
       "id": "p12",
@@ -482,6 +507,18 @@
         "usa"
       ],
       "in_pdf": true
+    },
+    {
+      "id": "p60",
+      "title": "Three-year sole-source J&A and renewal check",
+      "category": "recompete-radar",
+      "text": "Search 3 years of active and archived SAM.gov Justification (J&A) and Special Notice postings mentioning [PRODUCT OR REQUIREMENT] under NAICS [NAICS], checking full descriptions as well as titles. List each sole-source notice with agency, date, cited vendor or product, and SAM.gov link. Then check USAspending for matching awards at those agencies to find recorded end dates so I can prepare before the next renewal or pull real J&A precedents. Keep notice claims separate from confirmed USAspending awards.",
+      "mcps": [
+        "sam",
+        "usa"
+      ],
+      "in_pdf": true,
+      "sam_edition_note": "Hosted SAM.gov searches 3 years of archived J&A titles and descriptions (16,200+ justifications versus SAM.gov's 30-day active window)."
     },
     {
       "id": "p18",
@@ -597,6 +634,17 @@
         "usa"
       ],
       "in_pdf": true
+    },
+    {
+      "id": "p61",
+      "title": "How an agency solicits and sets aside your work",
+      "category": "market-and-agency-intel",
+      "text": "Using 3 years of active and archived SAM.gov notices for NAICS [NAICS] at [AGENCY], summarize postings by notice type and by set-aside category. Compare how many Sources Sought notices were posted versus Solicitations and Combined Synopsis/Solicitations, and identify which small-business set-asides (8(a), SDVOSB, WOSB, HUBZone, or total small business) that agency actually uses on solicitations. Explain that notice counts measure solicitation activity, not obligation dollars or task orders placed on closed vehicles.",
+      "mcps": [
+        "sam"
+      ],
+      "in_pdf": true,
+      "sam_edition_note": "Hosted SAM.gov summarizes across active notices plus 3 years of archived postings; Local full covers active and recent API windows only."
     },
     {
       "id": "p30",

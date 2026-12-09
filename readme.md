@@ -1,6 +1,6 @@
 # Federal contracting MCP prompts
 
-**October 2026 · Copy, paste, adapt.**
+**December 2026 · Copy, paste, adapt.**
 
 Practical questions for federal opportunities, competitor research, teaming, pricing, and regulations, built for free, open-source MCP servers. Choose the work, install and connect the required MCPs, and replace the bracketed details.
 
@@ -13,7 +13,7 @@ Practical questions for federal opportunities, competitor research, teaming, pri
 2. Set up the required MCPs locally from their setup guides, or install the hosted versions from the Claude and ChatGPT directories. Configure any required API keys outside chat and confirm that your client can see the tools.
 3. Replace the bracketed details, then ask your assistant to run the prompt. Check source links, dates, and missing information before using the results.
 
-The print guide and the online library contain the same 56 prompts for all nine MCP sources. These examples describe available source tools; this edition is not a claim that every prompt has been re-run against live APIs.
+The print guide and the online library contain the same 60 prompts for all nine MCP sources. These examples describe available source tools; this edition is not a claim that every prompt has been re-run against live APIs.
 
 <a id="available-in-claude-and-chatgpt"></a>
 ## Local or hosted
@@ -24,7 +24,7 @@ All nine are in the Claude and ChatGPT directories as hosted installs.
 
 | MCP | Local setup (desktop) | Claude (hosted) | ChatGPT (hosted) |
 |---|---|---|---|
-| SAM.gov | [Setup guide](https://github.com/1102tools-dev/federal-contracting-mcps/tree/main/servers/sam-gov-mcp#installation) (full 20-tool edition, free key) | [Install](https://claude.ai/directory/sam-gov-by-1102tools) (6-tool edition, no key) | [Install](https://chatgpt.com/plugins/plugin_asdk_app_6ad986ea765081919a8856a5b5233f40) (6-tool edition, no key) |
+| SAM.gov | [Setup guide](https://github.com/1102tools-dev/federal-contracting-mcps/tree/main/servers/sam-gov-mcp#installation) (full 20-tool edition, free key) | [Install](https://claude.ai/directory/sam-gov-by-1102tools) (6-tool edition, no key, 3-year history) | [Install](https://chatgpt.com/plugins/plugin_asdk_app_6ad986ea765081919a8856a5b5233f40) (6-tool edition, no key, 3-year history) |
 | USAspending | [Setup guide](https://github.com/1102tools-dev/federal-contracting-mcps/tree/main/servers/usaspending-gov-mcp#installation) | [Install](https://claude.ai/directory/usaspending-by-1102tools) | [Install](https://chatgpt.com/plugins/plugin_asdk_app_6a9ee668cc248191a0bdb9911b546799) |
 | GSA CALC+ | [Setup guide](https://github.com/1102tools-dev/federal-contracting-mcps/tree/main/servers/gsa-calc-mcp#installation) | [Install](https://claude.ai/directory/gsa-calc-by-1102tools) | [Install](https://chatgpt.com/plugins/plugin_asdk_app_6a9eeeebfa8c81918945df0945276cb1) |
 | BLS OEWS | [Setup guide](https://github.com/1102tools-dev/federal-contracting-mcps/tree/main/servers/bls-oews-mcp#installation) | [Install](https://claude.ai/directory/bls-oews-by-1102tools) | [Install](https://chatgpt.com/plugins/plugin_asdk_app_6ab872bf5360819186af0917c923e57e) |
@@ -46,7 +46,7 @@ All nine are in the Claude and ChatGPT directories as hosted installs.
 | **Updates** | Manual. Local installs don't update themselves. Ask your AI to update them | Automatic. Always runs the latest release |
 | **SAM.gov** | Full edition: 20 tools, free key, no history | 6 tools, no key, and history (3 years) |
 
-**Use hosted if** you're on your phone, your work computer blocks installs, or you want SAM.gov opportunity, public registration, or exclusion research without a key.
+**Use hosted if** you're on your phone, your work computer blocks installs, or you want SAM.gov's 3-year notice archive, public registration, or exclusion research without a key.
 
 Hosted services temporarily cache some public government responses. Some responses are cached in bounded memory; no conversations or query/result logs are retained. Their code and Cloudflare setup are public in [federal-contracting-mcps](https://github.com/1102tools-dev/federal-contracting-mcps/tree/main/deploy). Cloudflare still handles connection data such as IP addresses, and Claude or ChatGPT handles your conversation under its own privacy policy.
 
@@ -57,11 +57,11 @@ A prompt does not install an MCP. Connect every source listed under **Required M
 | Task | Prompts |
 |---|---|
 | [Combine sources](#combination-plays) | 5 |
-| [Find opportunities](#catching-opportunities) | 6 |
+| [Find opportunities](#catching-opportunities) | 8 |
 | [Research competitors](#competitor-intelligence) | 4 |
-| [Track potential recompetes](#recompete-radar) | 2 |
+| [Track potential recompetes](#recompete-radar) | 3 |
 | [Vet companies and find teammates](#vetting-and-teaming) | 6 |
-| [Understand a market](#market-and-agency-intel) | 5 |
+| [Understand a market](#market-and-agency-intel) | 6 |
 | [Find the right codes](#speaking-the-governments-codes) | 5 |
 | [Compare labor rates](#gsa-calc) | 4 |
 | [Research wages](#bls-oews) | 5 |
@@ -215,14 +215,16 @@ active-file coverage, missing fields, and attachment limits.
 ### Sources sought and RFIs
 
 ```text
-Find sources sought notices under NAICS [NAICS] from the last 60 days, then
-separately search notice titles for RFI. Identify the returned notice types and flag
-response deadlines within two weeks. If I supply PSC [PSC], run a separate PSC
-search, merge the results, and deduplicate by notice ID. Identify limits or missing
-pages instead of treating a partial search as complete.
+Find active and archived sources sought notices under NAICS [NAICS] from the last 60
+days, then separately search notice titles for RFI. Identify the returned notice
+types and flag response deadlines within two weeks. If I supply PSC [PSC], run a
+separate PSC search, merge the results, and deduplicate by notice ID. Identify
+limits or missing pages instead of treating a partial search as complete.
 ```
 
 **Required MCPs:** [SAM.gov](https://github.com/1102tools-dev/federal-contracting-mcps/tree/main/servers/sam-gov-mcp)
+
+**Edition:** Hosted SAM.gov includes 3 years of archived notices after the 15-day post-deadline active cutoff; Local full queries live SAM.gov APIs.
 
 <a id="p09"></a>
 ### Read one opportunity properly
@@ -241,27 +243,65 @@ MCP did not retrieve.
 ### Fresh award notices
 
 ```text
-Find contract award notices under NAICS [NAICS] posted to SAM.gov in the last [N]
-days. Show the winner, reported amount, award date, posting date, notice ID, and
-source link where available. Keep missing amounts or dates marked as missing. If few
-results appear, report the search coverage and offer a wider window; do not infer
-that no awards occurred or assume every award posts immediately.
+Find active and archived contract award notices under NAICS [NAICS] posted to
+SAM.gov in the last [N] days. Show the winner, reported amount, award date, posting
+date, notice ID, and source link where available. Keep missing amounts or dates
+marked as missing. If few results appear, report the search coverage and offer a
+wider window; do not infer that no awards occurred or assume every award posts
+immediately.
 ```
 
 **Required MCPs:** [SAM.gov](https://github.com/1102tools-dev/federal-contracting-mcps/tree/main/servers/sam-gov-mcp)
+
+**Edition:** Hosted SAM.gov searches active award notices plus 3 years of archived award notices past SAM.gov's 30-day active window; Local full also queries contract award records.
 
 <a id="p11"></a>
 ### One agency's postings
 
 ```text
-Find current SAM.gov notices for NAICS [NAICS] posted in the last 90 days by
-[AGENCY]. Show title, agency path, notice type, posting date, response deadline, and
-SAM.gov link, including postings with past deadlines. List the department, sub-tier,
-and office names matched by the agency filter; command names may miss subordinate
-field offices.
+Find active and archived SAM.gov notices for NAICS [NAICS] posted in the last 90
+days by [AGENCY]. Show title, agency path, notice type, status (active or archived),
+posting date, response deadline, and SAM.gov link, including postings with past
+deadlines. List the department, sub-tier, and office names matched by the agency
+filter; command names may miss subordinate field offices.
 ```
 
 **Required MCPs:** [SAM.gov](https://github.com/1102tools-dev/federal-contracting-mcps/tree/main/servers/sam-gov-mcp)
+
+**Edition:** Hosted SAM.gov retains 3 years of archived notices so 90-day lookbacks include closed postings that aged out of active search.
+
+<a id="p58"></a>
+### Track down a delayed buy from an old Sources Sought
+
+```text
+Search active and archived SAM.gov Sources Sought and Presolicitation notices under
+NAICS [NAICS] matching [TOPIC] posted between 3 and 24 months ago. For the strongest
+matches, pull each notice and check whether a later Solicitation or Award Notice
+appeared under the same solicitation number. Flag requirements where market research
+closed and archived with no solicitation yet, showing posting date, closing date,
+office, set-aside, and SAM.gov link. Note that an agency may re-number a
+solicitation when the RFP drops.
+```
+
+**Required MCPs:** [SAM.gov](https://github.com/1102tools-dev/federal-contracting-mcps/tree/main/servers/sam-gov-mcp)
+
+**Edition:** Hosted SAM.gov searches 3 years of archived notices across titles and full descriptions; Local full does not include the 3-year notice archive.
+
+<a id="p59"></a>
+### Full lifecycle and edit trail for one solicitation
+
+```text
+Retrieve solicitation [SOLICITATION NUMBER] from SAM.gov, including both active and
+archived notices under that solicitation number. List every stage in chronological
+order, from Sources Sought and Presolicitation through Solicitation, amendments, and
+Award Notice, with dates, set-aside, and summary of changes. Report any logged daily
+edits to response deadlines, set-asides, or descriptions, and note that attachments
+live on the linked SAM.gov page.
+```
+
+**Required MCPs:** [SAM.gov](https://github.com/1102tools-dev/federal-contracting-mcps/tree/main/servers/sam-gov-mcp)
+
+**Edition:** Hosted SAM.gov links active and 3-year archived notices under the same solicitation number and logs daily in-place edits going forward.
 
 <a id="competitor-intelligence"></a>
 ## Research competitors
@@ -353,6 +393,23 @@ plans.
 ```
 
 **Required MCPs:** [USAspending](https://github.com/1102tools-dev/federal-contracting-mcps/tree/main/servers/usaspending-gov-mcp)
+
+<a id="p60"></a>
+### Three-year sole-source J&A and renewal check
+
+```text
+Search 3 years of active and archived SAM.gov Justification (J&A) and Special Notice
+postings mentioning [PRODUCT OR REQUIREMENT] under NAICS [NAICS], checking full
+descriptions as well as titles. List each sole-source notice with agency, date,
+cited vendor or product, and SAM.gov link. Then check USAspending for matching
+awards at those agencies to find recorded end dates so I can prepare before the next
+renewal or pull real J&A precedents. Keep notice claims separate from confirmed
+USAspending awards.
+```
+
+**Required MCPs:** [SAM.gov](https://github.com/1102tools-dev/federal-contracting-mcps/tree/main/servers/sam-gov-mcp) + [USAspending](https://github.com/1102tools-dev/federal-contracting-mcps/tree/main/servers/usaspending-gov-mcp)
+
+**Edition:** Hosted SAM.gov searches 3 years of archived J&A titles and descriptions (16,200+ justifications versus SAM.gov's 30-day active window).
 
 <a id="vetting-and-teaming"></a>
 ## Vet companies and find teammates
@@ -527,6 +584,23 @@ an active vehicle has no orders solely from an empty response.
 ```
 
 **Required MCPs:** [USAspending](https://github.com/1102tools-dev/federal-contracting-mcps/tree/main/servers/usaspending-gov-mcp)
+
+<a id="p61"></a>
+### How an agency solicits and sets aside your work
+
+```text
+Using 3 years of active and archived SAM.gov notices for NAICS [NAICS] at [AGENCY],
+summarize postings by notice type and by set-aside category. Compare how many
+Sources Sought notices were posted versus Solicitations and Combined
+Synopsis/Solicitations, and identify which small-business set-asides (8(a), SDVOSB,
+WOSB, HUBZone, or total small business) that agency actually uses on solicitations.
+Explain that notice counts measure solicitation activity, not obligation dollars or
+task orders placed on closed vehicles.
+```
+
+**Required MCPs:** [SAM.gov](https://github.com/1102tools-dev/federal-contracting-mcps/tree/main/servers/sam-gov-mcp)
+
+**Edition:** Hosted SAM.gov summarizes across active notices plus 3 years of archived postings; Local full covers active and recent API windows only.
 
 <a id="speaking-the-governments-codes"></a>
 ## Find the right codes

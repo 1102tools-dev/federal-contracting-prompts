@@ -1,3 +1,7 @@
+# December 2026
+
+- Publish the December 2026 edition (60 prompts) for Hosted SAM.gov 1.2.0's rolling 3-year archived opportunities database (1.15M notices, full title and description search) and daily in-place edit tracking. Add front-cover and page-two SAM.gov archive callouts to the PDF, update p08, p10 and p11 for archived notice coverage, and add four new historical research prompts across Find opportunities (p58, p59), Track potential recompetes (p60) and Understand a market (p61).
+
 # October 2026
 
 - Shorten p07 and p11 for small-business opportunity research while retaining the agency-filter warning.

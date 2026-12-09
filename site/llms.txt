@@ -6,11 +6,11 @@ No federal agency offers an official MCP server for these nine sources (checked 
 
 ## Start here
 
-- [Prompt library](https://1102tools.com/#prompts): 56 prompts organized into 14 task groups.
+- [Prompt library](https://1102tools.com/#prompts): 60 prompts organized into 14 task groups.
 - [MCP setup](https://1102tools.com/#mcps): nine sources with client setup and API-key requirements.
 - Server pages, one per MCP server, with the hosted address, demo video, sample questions, matching prompts and setup links: [SAM.gov](https://1102tools.com/mcp/sam-gov) · [USAspending](https://1102tools.com/mcp/usaspending) · [GSA CALC+](https://1102tools.com/mcp/gsa-calc) · [BLS OEWS](https://1102tools.com/mcp/bls-oews) · [GSA Per Diem](https://1102tools.com/mcp/gsa-per-diem) · [eCFR](https://1102tools.com/mcp/ecfr) · [Federal Register](https://1102tools.com/mcp/federal-register) · [Regulations.gov](https://1102tools.com/mcp/regulations-gov) · [Acquisition.gov](https://1102tools.com/mcp/acquisition-gov).
 - [Structured prompt catalog](https://1102tools.com/prompts.json): stable prompt IDs, exact text, task categories, required MCP IDs, source setup URLs, and Claude and ChatGPT directory links.
-- [Printable guide](https://1102tools.com/downloads/1102tools-prompt-guide.pdf): 56 prompts for the nine sources, organized by task.
+- [Printable guide](https://1102tools.com/downloads/1102tools-prompt-guide.pdf): 60 prompts for the nine sources, organized by task.
 - [Prompt source repository](https://github.com/1102tools-dev/federal-contracting-prompts): canonical catalog and generated website/PDF.
 - [MCP source repository](https://github.com/1102tools-dev/federal-contracting-mcps): server implementations, installation, and testing records.
 - [Privacy](https://1102tools.com/privacy): 1102tools is one person's free project, not a business. No accounts, cookies, ads or tracking; IP addresses aren't kept and searches aren't logged. Covers CUI, and links to each hosted server's privacy notice.
@@ -285,4 +285,4 @@ Each release has a public record of its versions, fixes and test results. Releas
 - [Explore dockets and comments](https://1102tools.com/#regulationsgov): Make the docket, deadline, sample, and supporting documents clear.
 - [FAR Overhaul and deviations](https://1102tools.com/#far-overhaul-and-agency-deviations): Keep codified text, FAR Overhaul model text, and agency deviations separate, with source dates.
 
-Updated December 9, 2026. Prompt edition: October 2026.
+Updated December 9, 2026. Prompt edition: December 2026.
