@@ -28,7 +28,8 @@ CARD_ORDER=('sam','usa','ecfr','acq','fr','regs','calc','bls','travel')
 # Homepage card sash: the three most-used servers, in order (James, Oct 31, 2026). Keep it true: update the order when usage changes.
 MOST_USED={'sam':1,'usa':2,'ecfr':3}
 FULL_NAMES={'ecfr':'Electronic Code of Federal Regulations','calc':'Contract-Awarded Labor Category','bls':'Occupational Employment and Wage Statistics'}
-CARD_NOTES={'usa':('Department of Defense contracts',"DoD award records post here 90 days after signing, as well as on SAM.gov. Two faster sources fill the gap: daily contract announcements and SAM.gov award notices.",'',''),
+CARD_NOTES={'sam':('3-year archive & edit history · hosted',"Hosted SAM.gov keeps 3 years of archived notices, award notices, and sole-source J&As—not just what is open today—and tracks daily deadline, set-aside, and description edits going forward.",'',''),
+    'usa':('Department of Defense contracts',"DoD award records post here 90 days after signing, as well as on SAM.gov. Two faster sources fill the gap: daily contract announcements and SAM.gov award notices.",'',''),
     'ecfr':('FAR Overhaul deviations',"Agency deviations aren't in the eCFR. The Acquisition.gov MCP tracks which FAR Overhaul changes each agency has adopted.",'#mcp-acq','See Acquisition.gov')}
 # Expandable details under a card note, as (title, text, link, link text). USAspending's DoD timing note since Oct 28, 2026 (James).
 CARD_MORE={'usa':(('Daily contract announcements.','Awards over $9 million, posted each business day around 5 p.m. Eastern: company, amount, contract number and what it buys.','https://www.war.gov/News/Contracts/','See daily announcements'),
@@ -202,7 +203,7 @@ def website(out,pdf,pages):
         if s.get('hosted_edition'):
             he=s['hosted_edition']
             full=(f'<div class="card-note"><p class="card-note-label">Full local version · free SAM.gov key</p>'
-                f'<p><strong>{s["proof"]["tools"]} tools</strong>. Everything in hosted, plus {ESC(s["full_edition_adds"])}.</p></div>')
+                f'<p><strong>{s["proof"]["tools"]} tools</strong>. Live SAM.gov APIs, plus {ESC(s["full_edition_adds"])}.</p></div>')
             cards.append(head+f'{full}<ul class="card-proof"><li><strong>{he["tools"]}</strong> tools</li></ul><small>{access}</small>{directory}{demo}</article>')
         else:
             cards.append(head+f'{proof_list(s)}<small>{access}</small>{directory}{demo}</article>')
@@ -296,7 +297,7 @@ def website(out,pdf,pages):
             he=server['hosted_edition'];pending=[label for key,label in DIRECTORIES if not server['directories'][key]]
             llms.append('- ['+server['name']+']('+server['url']+'): '+server['description']+' Access: '+server['access']+'. Free and open source, in two editions. Page: https://1102tools.com'+page_url(server['id']))
             llms.append(f"  Directory edition (hosted, no key): {he['tools']} tools for {he['summary']}, built from {he['source']}. Install: "+' · '.join('['+label+' directory]('+url+')' for label,url in listed(server))+('. Coming soon to the '+series(pending)+(' directories.' if len(pending)>1 else ' directory.') if pending else '.'))
-            llms.append(f"  Full local edition (free SAM.gov key): {server['proof']['tools']} tools. Everything in hosted, plus {server['full_edition_adds']}. It is not in the directories; install it locally.")
+            llms.append(f"  Full local edition (free SAM.gov key): {server['proof']['tools']} tools. Live SAM.gov APIs, plus {server['full_edition_adds']}. It is not in the directories; install it locally.")
             continue
         llms.append('- ['+server['name']+']('+server['url']+'): '+server['description']+' Access: '+server['access']+'. Free and open source; '+str(server['proof']['tools'])+' tools. Page: https://1102tools.com'+page_url(server['id']))
         if server['id'] in CARD_NOTES and CARD_NOTES[server['id']][2].startswith('http'):
@@ -330,7 +331,7 @@ def price_cell(x):
     return f'<strong>{ESC(x["pricing"])}</strong><details class="price-details"><summary>Pricing details</summary>{details}</details>'
 HOSTS={'sam':'sam','usa':'usaspending','calc':'gsa-calc','bls':'bls-oews','travel':'gsa-perdiem','ecfr':'ecfr','acq':'acquisition-gov','fr':'federal-register','regs':'regulations-gov'}
 FRESHNESS={
-    'sam':"Hosted: dated public files, with opportunities checked every two hours, exclusions checked every four hours plus an extra check after usual daily publication, and monthly entity registrations checked alongside exclusions. Opted-out entities are not included in the hosted public mirror. Confirm current registration on SAM.gov. Local full edition: live SAM.gov APIs with detailed certification, reps/certs, and integrity fields.",
+    'sam':"Hosted: dated public files, with active opportunities checked every two hours, a rolling 3-year archive of archived notices (with daily in-place edit tracking), exclusions checked every four hours plus an extra check after usual daily publication, and monthly entity registrations checked alongside exclusions. Attachments and notices older than the retention window are not included, and opted-out entities are not in the hosted public mirror. Confirm current registration and deadlines on SAM.gov. Local full edition: live SAM.gov APIs with contract awards and detailed certification, reps/certs, and integrity fields.",
     'usa':'Live from USAspending.gov. Repeat answers may be reused for up to 24 hours.',
     'calc':'Live from GSA CALC+. Repeat answers may be reused for up to 12 hours.',
     'bls':'The latest published OEWS release (May 2025).',
@@ -340,7 +341,7 @@ FRESHNESS={
     'fr':'Live from the Federal Register. Searches may be reused for up to an hour.',
     'regs':'Live from Regulations.gov. Searches may be reused for up to 15 minutes.'}
 WHEN={
-    'sam':('Find open small business set-aside solicitations for NAICS 541512 that close in the next 30 days.','Which agencies posted sources sought notices for cybersecurity this month?'),
+    'sam':('Find open small business set-aside solicitations for NAICS 541512 that close in the next 30 days.','Find archived sole-source justifications and award notices mentioning ServiceNow over the past 3 years.','Pull a solicitation with its archived earlier notices and any deadline or set-aside changes.'),
     'usa':('Who holds the incumbent contract for this requirement, and when does it expire?','Which companies win the most Army IT services work, and how much?'),
     'calc':('What GSA ceiling rates have competitors been awarded for a senior program manager?','Is my proposed labor rate competitive with awarded GSA rates?'),
     'bls':('What do software developers earn in the Washington, DC metro area?','Build a fully burdened labor rate from BLS wages for my price proposal.'),
@@ -526,7 +527,7 @@ def server_pages(out,css_version):
             if href.startswith('#mcp-'):href=page_url(href[5:])
             notes.append(f'<div class="card-note"><p class="card-note-label">{label}</p><p>{ESC(text)}</p>'+card_more(sid,open_=True)+(f'<a href="{href}">{link} <span aria-hidden="true">→</span></a>' if href else '')+'</div>')
         if s.get('hosted_edition'):
-            notes.append(f'<div class="card-note"><p class="card-note-label">Full local version · free SAM.gov key</p><p><strong>{s["proof"]["tools"]} tools</strong>. Everything in hosted, plus {ESC(s["full_edition_adds"])}.</p></div>')
+            notes.append(f'<div class="card-note"><p class="card-note-label">Full local version · free SAM.gov key</p><p><strong>{s["proof"]["tools"]} tools</strong>. Live SAM.gov APIs, plus {ESC(s["full_edition_adds"])}.</p></div>')
         note=f'<section class="wrap compare-section server-notes">{"".join(notes)}</section>' if notes else ''
         sam_row=('<div class="runway-row"><span>SAM.gov</span><p>Full edition: {{SAM_LOCAL_TOOLS}} tools, free key</p></div>','<div class="runway-row"><span>SAM.gov</span><p>{{SAM_HOSTED_TOOLS}} tools, no key</p></div>')
         local_tools=f"{s['proof']['tools']} tools"+(', full edition, free key' if s.get('hosted_edition') else '')
