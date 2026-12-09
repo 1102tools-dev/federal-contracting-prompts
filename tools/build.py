@@ -49,7 +49,7 @@ LOCAL_VS_HOSTED=(
     ('Privacy','Runs on your computer. Nothing passes through 1102tools',"No tracking. Searches aren't logged and IP addresses aren't kept"),
     ('CUI','Depends on your AI app, not 1102tools. The server only pulls public data, straight from the government site','Depends on your AI app, not 1102tools. The server gets only the search your AI sends, never your chat or files'),
     ('Updates',"Manual. Local installs don't update themselves. Ask your AI to update them",'Automatic. Always runs the latest release'),
-    ('SAM.gov',f'Full edition: {SERVERS["sam"]["proof"]["tools"]} tools, free key',f'{SERVERS["sam"]["hosted_edition"]["tools"]} tools, no key'))
+    ('SAM.gov',f'Full edition: {SERVERS["sam"]["proof"]["tools"]} tools, free key, no history',f'{SERVERS["sam"]["hosted_edition"]["tools"]} tools, no key, and history (3 years)'))
 def listed(s):return [(label,s['directories'][key]) for key,label in DIRECTORIES if s.get('directories',{}).get(key)]
 def series(items,conj='and'):return items[0] if len(items)==1 else f' {conj} '.join(items) if len(items)==2 else ', '.join(items[:-1])+f', {conj} '+items[-1]
 MONTHS=('January','February','March','April','May','June','July','August','September','October','November','December')
@@ -449,7 +449,8 @@ def llms_story(st):
         '- October 7, 2026: Acquisition.gov published in the ChatGPT directory, the fourth there.',
         '- October 9, 2026: GSA Per Diem and BLS OEWS published in the ChatGPT directory, bringing it to six.',
         '- October 26, 2026: SAM.gov, Federal Register and Regulations.gov published in the ChatGPT directory, completing all nine.',
-        '- November 24, 2026: submitted to the Google Antigravity Marketplace and Google Gemini Connected Apps preview; Antigravity (Gemini) setup guides added for all nine hosted servers.','']
+        '- November 24, 2026: submitted to the Google Antigravity Marketplace and Google Gemini Connected Apps preview; Antigravity (Gemini) setup guides added for all nine hosted servers.',
+        '- December 9, 2026: Hosted SAM.gov upgraded with a rolling 3-year archive of archived opportunity notices and daily in-place edit tracking.','']
 
 def home_table(swaps):
     """The homepage's Local / Hosted table, lifted from templates/index.html so other pages never drift from it; swaps are (old,new) pairs that must all match."""
@@ -529,9 +530,9 @@ def server_pages(out,css_version):
         if s.get('hosted_edition'):
             notes.append(f'<div class="card-note"><p class="card-note-label">Full local version · free SAM.gov key</p><p><strong>{s["proof"]["tools"]} tools</strong>. Live SAM.gov APIs, plus {ESC(s["full_edition_adds"])}.</p></div>')
         note=f'<section class="wrap compare-section server-notes">{"".join(notes)}</section>' if notes else ''
-        sam_row=('<div class="runway-row"><span>SAM.gov</span><p>Full edition: {{SAM_LOCAL_TOOLS}} tools, free key</p></div>','<div class="runway-row"><span>SAM.gov</span><p>{{SAM_HOSTED_TOOLS}} tools, no key</p></div>')
-        local_tools=f"{s['proof']['tools']} tools"+(', full edition, free key' if s.get('hosted_edition') else '')
-        hosted_tools=f"{s['hosted_edition']['tools'] if s.get('hosted_edition') else s['proof']['tools']} tools, no key"
+        sam_row=('<div class="runway-row"><span>SAM.gov</span><p>Full edition: {{SAM_LOCAL_TOOLS}} tools, free key, no history</p></div>','<div class="runway-row"><span>SAM.gov</span><p>{{SAM_HOSTED_TOOLS}} tools, no key, and history (3 years)</p></div>')
+        local_tools=f"{s['proof']['tools']} tools"+(', full edition, free key, no history' if s.get('hosted_edition') else '')
+        hosted_tools=f"{s['hosted_edition']['tools'] if s.get('hosted_edition') else s['proof']['tools']} tools, no key"+(', and history (3 years)' if s.get('hosted_edition') else '')
         table=home_table((('https://github.com/1102tools-dev/federal-contracting-mcps#local-setup">setup guide</a>. Free keys for SAM.gov, Regulations.gov, and GSA Per Diem',local_href(s)+'">setup guide</a>. '+local_key.rstrip('.')),
             ('<a class="runway-link" href="https://github.com/1102tools-dev/federal-contracting-mcps#local-setup">','<a class="runway-link" href="'+local_href(s)+'">'),
             ('<a href="/privacy">Details</a>',f'<a href="https://{HOSTS[sid]}.1102tools.com/privacy">Details</a>'),

@@ -160,7 +160,7 @@ No affiliation with or endorsement by a federal agency is claimed.
 | Privacy | Runs on your computer. Nothing passes through 1102tools | No tracking. Searches aren't logged and IP addresses aren't kept |
 | CUI | Depends on your AI app, not 1102tools. The server only pulls public data, straight from the government site | Depends on your AI app, not 1102tools. The server gets only the search your AI sends, never your chat or files |
 | Updates | Manual. Local installs don't update themselves. Ask your AI to update them | Automatic. Always runs the latest release |
-| SAM.gov | Full edition: 20 tools, free key | 6 tools, no key |
+| SAM.gov | Full edition: 20 tools, free key, no history | 6 tools, no key, and history (3 years) |
 
 Hosted addresses for AI apps that connect by URL:
 
@@ -239,6 +239,7 @@ Hosted addresses for AI apps that connect by URL:
 - October 9, 2026: GSA Per Diem and BLS OEWS published in the ChatGPT directory, bringing it to six.
 - October 26, 2026: SAM.gov, Federal Register and Regulations.gov published in the ChatGPT directory, completing all nine.
 - November 24, 2026: submitted to the Google Antigravity Marketplace and Google Gemini Connected Apps preview; Antigravity (Gemini) setup guides added for all nine hosted servers.
+- December 9, 2026: Hosted SAM.gov upgraded with a rolling 3-year archive of archived opportunity notices and daily in-place edit tracking.
 
 ## Release validation
 
