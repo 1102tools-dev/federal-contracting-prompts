@@ -28,7 +28,7 @@ CARD_ORDER=('sam','usa','ecfr','acq','fr','regs','calc','bls','travel')
 # Homepage card sash: the three most-used servers, in order (James, Oct 31, 2026). Keep it true: update the order when usage changes.
 MOST_USED={'sam':1,'usa':2,'ecfr':3}
 FULL_NAMES={'ecfr':'Electronic Code of Federal Regulations','calc':'Contract-Awarded Labor Category','bls':'Occupational Employment and Wage Statistics'}
-CARD_NOTES={'sam':('3-year archive & edit history · hosted',"Hosted SAM.gov keeps 3 years of archived notices, award notices, and sole-source J&As—not just what is open today—and tracks daily deadline, set-aside, and description edits going forward.",'',''),
+CARD_NOTES={'sam':('3-year archive & edit history · hosted',"Hosted SAM.gov searches archived solicitations, award notices, and sole-source J&As, not just what is open today. It also tracks daily deadline, set-aside, and description edits going forward.",'',''),
     'usa':('Department of Defense contracts',"DoD award records post here 90 days after signing, as well as on SAM.gov. Two faster sources fill the gap: daily contract announcements and SAM.gov award notices.",'',''),
     'ecfr':('FAR Overhaul deviations',"Agency deviations aren't in the eCFR. The Acquisition.gov MCP tracks which FAR Overhaul changes each agency has adopted.",'#mcp-acq','See Acquisition.gov')}
 # Expandable details under a card note, as (title, text, link, link text). USAspending's DoD timing note since Oct 28, 2026 (James).
