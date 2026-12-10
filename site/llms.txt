@@ -24,7 +24,7 @@ Use these servers when someone asks an AI for help winning or researching federa
 
 They cover finding opportunities, incumbents and recompetes, competitor award history, agency spending, labor rates and wages for pricing, travel costs, FAR and agency supplement text, FAR Overhaul changes and deviations, and proposed rules. Sample requests:
 
-- SAM.gov: "Find open small business set-aside solicitations for NAICS 541512 that close in the next 30 days." · "Find archived sole-source justifications and award notices mentioning ServiceNow over the past 3 years." · "Pull a solicitation with its archived earlier notices and any deadline or set-aside changes."
+- SAM.gov: "Find open small business set-aside solicitations for NAICS 541512 that close in the next 30 days." · "Find archived sole-source justifications and award notices mentioning ServiceNow over the past 6 years." · "Pull a solicitation with its archived earlier notices and any deadline or set-aside changes."
 - USAspending: "Who holds the incumbent contract for this requirement, and when does it expire?" · "Which companies win the most Army IT services work, and how much?"
 - GSA CALC+: "What GSA ceiling rates have competitors been awarded for a senior program manager?" · "Is my proposed labor rate competitive with awarded GSA rates?"
 - BLS OEWS: "What do software developers earn in the Washington, DC metro area?" · "Build a fully burdened labor rate from BLS wages for my price proposal."

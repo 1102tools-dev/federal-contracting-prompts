@@ -364,7 +364,7 @@ FRESHNESS={
     'fr':'Live from the Federal Register. Searches may be reused for up to an hour.',
     'regs':'Live from Regulations.gov. Searches may be reused for up to 15 minutes.'}
 WHEN={
-    'sam':('Find open small business set-aside solicitations for NAICS 541512 that close in the next 30 days.','Find archived sole-source justifications and award notices mentioning ServiceNow over the past 3 years.','Pull a solicitation with its archived earlier notices and any deadline or set-aside changes.'),
+    'sam':('Find open small business set-aside solicitations for NAICS 541512 that close in the next 30 days.','Find archived sole-source justifications and award notices mentioning ServiceNow over the past 6 years.','Pull a solicitation with its archived earlier notices and any deadline or set-aside changes.'),
     'usa':('Who holds the incumbent contract for this requirement, and when does it expire?','Which companies win the most Army IT services work, and how much?'),
     'calc':('What GSA ceiling rates have competitors been awarded for a senior program manager?','Is my proposed labor rate competitive with awarded GSA rates?'),
     'bls':('What do software developers earn in the Washington, DC metro area?','Build a fully burdened labor rate from BLS wages for my price proposal.'),
@@ -555,7 +555,7 @@ def server_pages(out,css_version):
         note=f'<section class="wrap compare-section server-notes">{"".join(notes)}</section>' if notes else ''
         sam_row=('<div class="runway-row"><span>SAM.gov</span><p>Full edition: {{SAM_LOCAL_TOOLS}} tools, free key, no history</p></div>','<div class="runway-row"><span>SAM.gov</span><p>{{SAM_HOSTED_TOOLS}} tools, no key, and history (6 years)</p></div>')
         local_tools=f"{s['proof']['tools']} tools"+(', full edition, free key, no history' if s.get('hosted_edition') else '')
-        hosted_tools=f"{s['hosted_edition']['tools'] if s.get('hosted_edition') else s['proof']['tools']} tools, no key"+(', and history (3 years)' if s.get('hosted_edition') else '')
+        hosted_tools=f"{s['hosted_edition']['tools'] if s.get('hosted_edition') else s['proof']['tools']} tools, no key"+(', and history (6 years)' if s.get('hosted_edition') else '')
         table=home_table((('https://github.com/1102tools-dev/federal-contracting-mcps#local-setup">setup guide</a>. Free keys for SAM.gov, Regulations.gov, and GSA Per Diem',local_href(s)+'">setup guide</a>. '+local_key.rstrip('.')),
             ('<a class="runway-link" href="https://github.com/1102tools-dev/federal-contracting-mcps#local-setup">','<a class="runway-link" href="'+local_href(s)+'">'),
             ('<a href="/privacy">Details</a>',f'<a href="https://{HOSTS[sid]}.1102tools.com/privacy">Details</a>'),
@@ -584,10 +584,16 @@ def server_pages(out,css_version):
                 'thumbnailUrl':'https://1102tools.com'+s['demo'].split('?')[0].replace('.mp4','.jpg'),'uploadDate':s['youtube']['published'],'duration':s['youtube']['duration'],'contentUrl':'https://1102tools.com'+s['demo'],
                 'inLanguage':'en','publisher':{'@type':'Organization','name':'1102tools','url':'https://1102tools.com/'}},
             {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faq]}]}
+        aside_extra=''
+        if sid=='sam':
+            idx_html=(ROOT/'templates/index.html').read_text()
+            c_start=idx_html.index('<aside class="pricing-series explorer-card"')
+            c_end=idx_html.index('</aside>',c_start)+len('</aside>')
+            aside_extra=idx_html[c_start:c_end].replace('<aside ','<div style="margin-top:22px" ',1).replace('</aside>','</div>').replace('id="sam-explorer-title"','id="sam-page-explorer-title"').replace('aria-labelledby="sam-explorer-title"','aria-labelledby="sam-page-explorer-title"')
         values={'TITLE':f'{name} MCP Server: Free, Hosted, No API Key | 1102tools','OG_TITLE':f'{name} MCP server by 1102tools','DESCRIPTION':ESC(description),'CANONICAL':canonical,
             'STRUCTURED_DATA':json.dumps(structured,ensure_ascii=False).replace('<','\\u003c'),'CSS_VERSION':css_version,'NAME':ESC(name),'ID':sid,'BADGES':card_badges(s),
             'FULL_NAME':f'<p class="full-name">{ESC(FULL_NAMES[sid])}</p>' if sid in FULL_NAMES else '','INTRO':ESC(s['description']+' Best for '+s['best_for'][0].lower()+s['best_for'][1:]),'INSTALL':install,
-            'HOSTED_URL':hosted,'SERVER_KEY':PAGE_SLUGS[sid],'DEMO_INTRO':demo_videos(s)[0],'VIDEOS':demo_videos(s)[1],'ASK':''.join(f'<li>“{ESC(q)}”</li>' for q in WHEN[sid]),'PROMPTS':prompts,'GLANCE':''.join(f'<li>{x}</li>' for x in glance),
+            'HOSTED_URL':hosted,'SERVER_KEY':PAGE_SLUGS[sid],'DEMO_INTRO':demo_videos(s)[0],'VIDEOS':demo_videos(s)[1],'ASK':''.join(f'<li>“{ESC(q)}”</li>' for q in WHEN[sid]),'PROMPTS':prompts,'GLANCE':''.join(f'<li>{x}</li>' for x in glance),'ASIDE_EXTRA':aside_extra,
             'NOTE':note,'LOCAL_HOSTED_TABLE':table,'FAQ':faq_html,'OTHERS':others}
         page=(ROOT/'templates/server.html').read_text()
         for k,v in values.items():page=page.replace('{{'+k+'}}',v)
