@@ -1,8 +1,8 @@
 {
   "/": "2026-12-10",
-  "/privacy": "2026-12-09",
+  "/privacy": "2026-12-10",
   "/usage": "2026-11-26",
-  "/mcp/sam-gov": "2026-12-09",
+  "/mcp/sam-gov": "2026-12-10",
   "/mcp/usaspending": "2026-12-09",
   "/mcp/ecfr": "2026-12-09",
   "/mcp/acquisition-gov": "2026-12-09",
@@ -10,5 +10,6 @@
   "/mcp/regulations-gov": "2026-12-09",
   "/mcp/gsa-calc": "2026-12-09",
   "/mcp/bls-oews": "2026-12-09",
-  "/mcp/gsa-per-diem": "2026-12-09"
+  "/mcp/gsa-per-diem": "2026-12-09",
+  "/sam-explorer": "2026-12-10"
 }

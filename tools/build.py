@@ -28,7 +28,7 @@ CARD_ORDER=('sam','usa','ecfr','acq','fr','regs','calc','bls','travel')
 # Homepage card sash: the three most-used servers, in order (James, Oct 31, 2026). Keep it true: update the order when usage changes.
 MOST_USED={'sam':1,'usa':2,'ecfr':3}
 FULL_NAMES={'ecfr':'Electronic Code of Federal Regulations','calc':'Contract-Awarded Labor Category','bls':'Occupational Employment and Wage Statistics'}
-CARD_NOTES={'sam':('3-year archive & edit history · hosted',"Hosted SAM.gov searches archived solicitations, award notices, and sole-source J&As, not just what is open today. It also tracks daily deadline, set-aside, and description edits going forward.",'',''),
+CARD_NOTES={'sam':('6-year archive & edit history · hosted',"Hosted SAM.gov searches 6 years of archived solicitations, Sources Sought, award notices, and sole-source J&As, not just what is open today. It also tracks daily deadline, set-aside, and description edits going forward.",'',''),
     'usa':('Department of Defense contracts',"DoD award records post here 90 days after signing, as well as on SAM.gov. Two faster sources fill the gap: daily contract announcements and SAM.gov award notices.",'',''),
     'ecfr':('FAR Overhaul deviations',"Agency deviations aren't in the eCFR. The Acquisition.gov MCP tracks which FAR Overhaul changes each agency has adopted.",'#mcp-acq','See Acquisition.gov')}
 # Expandable details under a card note, as (title, text, link, link text). USAspending's DoD timing note since Oct 28, 2026 (James).
@@ -49,7 +49,7 @@ LOCAL_VS_HOSTED=(
     ('Privacy','Runs on your computer. Nothing passes through 1102tools',"No tracking. Searches aren't logged and IP addresses aren't kept"),
     ('CUI','Depends on your AI app, not 1102tools. The server only pulls public data, straight from the government site','Depends on your AI app, not 1102tools. The server gets only the search your AI sends, never your chat or files'),
     ('Updates',"Manual. Local installs don't update themselves. Ask your AI to update them",'Automatic. Always runs the latest release'),
-    ('SAM.gov',f'Full edition: {SERVERS["sam"]["proof"]["tools"]} tools, free key, no history',f'{SERVERS["sam"]["hosted_edition"]["tools"]} tools, no key, and history (3 years)'))
+    ('SAM.gov',f'Full edition: {SERVERS["sam"]["proof"]["tools"]} tools, free key, no history',f'{SERVERS["sam"]["hosted_edition"]["tools"]} tools, no key, and history (6 years)'))
 def listed(s):return [(label,s['directories'][key]) for key,label in DIRECTORIES if s.get('directories',{}).get(key)]
 def series(items,conj='and'):return items[0] if len(items)==1 else f' {conj} '.join(items) if len(items)==2 else ', '.join(items[:-1])+f', {conj} '+items[-1]
 MONTHS=('January','February','March','April','May','June','July','August','September','October','November','December')
@@ -79,7 +79,7 @@ def linklabel(p):return ' + '.join(f"[{SERVERS[x]['name']}]({SERVERS[x]['url']})
 def readme():
     lines=['# Federal contracting MCP prompts','',f"**{DATA['edition']} · Copy, paste, adapt.**",'',
     'Practical questions for federal opportunities, competitor research, teaming, pricing, and regulations, built for free, open-source MCP servers. Choose the work, install and connect the required MCPs, and replace the bracketed details.','',
-    '[Browse the readable website](https://1102tools.com/#prompts) · [Download the printable guide](docs/1102tools-mcp-prompt-guide.pdf)<br>\n[Local setup guide]('+MR+'#local-setup) · [YouTube](https://www.youtube.com/@WhatAmericaBuysTV) · [Live usage](https://1102tools.com/usage)','',
+    '[Browse the readable website](https://1102tools.com/#prompts) · [Download the printable guide](docs/1102tools-mcp-prompt-guide.pdf)<br>\n[Local setup guide]('+MR+'#local-setup) · [YouTube](https://www.youtube.com/@WhatAmericaBuysTV) · [Live usage](https://1102tools.com/usage) · [SAM.gov Explorer (interactive dashboard)](https://1102tools.com/sam-explorer)','',
     '## Start here','','1. Choose a prompt and check its **Required MCPs** line.','2. Set up the required MCPs locally from their setup guides, or install the hosted versions from the Claude and ChatGPT directories. Configure any required API keys outside chat and confirm that your client can see the tools.','3. Replace the bracketed details, then ask your assistant to run the prompt. Check source links, dates, and missing information before using the results.','',
     f'The print guide and the online library contain the same {PROMPT_COUNT} prompts for all nine MCP sources. These examples describe available source tools; this edition is not a claim that every prompt has been re-run against live APIs.','',
     ]
@@ -87,10 +87,10 @@ def readme():
     lines+=['<a id="available-in-claude-and-chatgpt"></a>','## Local or hosted','',f'Every MCP works in Claude or ChatGPT two ways. **Local** runs it on your computer, inside the Claude or ChatGPT desktop app or another AI app. **Hosted** runs it on Cloudflare, so it works anywhere you use Claude or ChatGPT. Local is the better setup for daily work, and you don\'t have to set it up by hand: give your AI the [local setup guide]({MR}#local-setup) and ask it to set it up or walk you through it.','',('All nine are in the Claude and ChatGPT directories as hosted installs.' if chatgpt_count=='Nine' else f'All nine are in the Claude directory and {chatgpt_count.lower()} in ChatGPT as hosted installs. The rest are coming soon to ChatGPT.'),'','| MCP | Local setup (desktop) | Claude (hosted) | ChatGPT (hosted) |','|---|---|---|---|']
     for server in (SERVERS[x] for x in SOURCE_ORDER if SERVERS[x].get('directories')):
         local=f"[Setup guide]({server['url']}#{'install' if server['id']=='acq' else 'installation'})"+(f" (full {server['proof']['tools']}-tool edition, free key)" if server.get('hosted_edition') else ' (free key only for city names its bundled Census and county data can\'t place, or years before FY2021)' if server['id']=='travel' else ' (free key)' if server['id']=='regs' else '')
-        edition=f" ({server['hosted_edition']['tools']}-tool edition, no key, 3-year history)" if server.get('hosted_edition') else ''
+        edition=f" ({server['hosted_edition']['tools']}-tool edition, no key, 6-year history)" if server.get('hosted_edition') else ''
         lines.append(f"| {server['name']} | {local} | "+' | '.join(f"[Install]({server['directories'][key]}){edition}" if server['directories'][key] else 'Coming soon' for key,_ in DIRECTORIES)+' |')
     lines+=['','| | Local | Hosted |','|---|---|---|',*[f'| **{label}** | {mine} | {hosted} |' for label,mine,hosted in LOCAL_VS_HOSTED],'',
-        "**Use hosted if** you're on your phone, your work computer blocks installs, or you want SAM.gov's 3-year notice archive, public registration, or exclusion research without a key.",'',
+        "**Use hosted if** you're on your phone, your work computer blocks installs, or you want SAM.gov's 6-year notice archive, public registration, or exclusion research without a key.",'',
         f'Hosted services temporarily cache some public government responses. Some responses are cached in bounded memory; no conversations or query/result logs are retained. Their code and Cloudflare setup are public in [federal-contracting-mcps]({MR}/tree/main/deploy). Cloudflare still handles connection data such as IP addresses, and Claude or ChatGPT handles your conversation under its own privacy policy.']
     lines+=['','A prompt does not install an MCP. Connect every source listed under **Required MCPs** before running it; if two are listed, both are required. Other sources and MCP clients use the individual server setup instructions below.','','## Browse by task','','| Task | Prompts |','|---|---|']
     for sec in DATA['sections']:
@@ -155,12 +155,12 @@ def build_pdf(dest):
     for i in range(0,9,3):
         row=[]
         for s in [SERVERS[x] for x in CARD_ORDER][i:i+3]:
-            desc='<b>Now with 3-year notice archive &amp; edit history (hosted).</b> Entity registrations, SBA certifications, and exclusions.' if s['id']=='sam' else ESC(s['description'])
+            desc='<b>Now with 6-year notice archive &amp; edit history (hosted).</b> Entity registrations, SBA certifications, and exclusions.' if s['id']=='sam' else ESC(s['description'])
             row.append(([Sash(MOST_USED[s['id']])] if s['id'] in MOST_USED else [])+[Paragraph(ESC(s['name']),styles['title']),Paragraph(desc,styles['small'])])
         grid.append(row)
     table=Table(grid,colWidths=[170,169,169]);table.setStyle(TableStyle([('VALIGN',(0,0),(-1,-1),'TOP'),('BOX',(0,0),(-1,-1),.6,LINE),('INNERGRID',(0,0),(-1,-1),.5,LINE),('LEFTPADDING',(0,0),(-1,-1),14),('RIGHTPADDING',(0,0),(-1,-1),14),('TOPPADDING',(0,0),(-1,-1),11),('BOTTOMPADDING',(0,0),(-1,-1),7)]));story += [table,Spacer(1,16),Paragraph(DATA['edition'].upper()+f'  ·  {PDF_COUNT} PROMPTS  ·  9 MCP SOURCES',styles['eyebrow']),Paragraph(f'<link href="{PR}" color="#008766">Federal contracting prompts</link>  /  <link href="{MR}" color="#008766">MCP servers and setup</link>',styles['small']),PageBreak()]
     p2body=ParagraphStyle('P2Body',parent=styles['body'],fontSize=10.6,leading=14.6,spaceAfter=7)
-    page2_callout=callout_box('SAM.GOV EDITIONS  ·  HOSTED 3-YEAR ARCHIVE VS. LOCAL FULL','<b>Hosted SAM.gov (6 tools, no key):</b> Searches active notices plus a rolling 3-year archive (solicitations, Sources Sought, award notices, and sole-source J&amp;As) with daily edit tracking, public registrations, and exclusions. See prompts <b>P58 to P61</b>.<br/><b>Local full SAM.gov (20 tools, free key):</b> Live SAM.gov APIs for contract awards, subawards, SBA certification entry dates, reps &amp; certs, and integrity records, without the 3-year notice archive.')
+    page2_callout=callout_box('SAM.GOV EDITIONS  ·  HOSTED 6-YEAR ARCHIVE VS. LOCAL FULL','<b>Hosted SAM.gov (6 tools, no key):</b> Searches active notices plus a rolling 6-year archive (solicitations, Sources Sought, award notices, and sole-source J&amp;As) with daily edit tracking, public registrations, and exclusions. See prompts <b>P58 to P61</b>.<br/><b>Local full SAM.gov (20 tools, free key):</b> Live SAM.gov APIs for contract awards, subawards, SBA certification entry dates, reps &amp; certs, and integrity records, without the 6-year notice archive.')
     story += [Paragraph('Start with the work',ParagraphStyle('Start',parent=styles['section'],fontSize=20,leading=24,spaceBefore=0,spaceAfter=7)),Paragraph('<b>A prompt does not install an MCP.</b> Install and connect every required MCP in your AI client before running a prompt. If two are listed, both are required.',p2body),Paragraph('1. Check the <b>Required MCPs</b> line. Each source name links to its setup instructions.<br/>2. Configure any API keys outside chat and confirm your client can see the tools.<br/>3. Replace the brackets, run the prompt, and check the sources and dates.',p2body),Paragraph('Ask for the exact source, data period, and retrieval date. Keep missing records, incomplete pages, and uncertain matches visible.',p2body),page2_callout,Spacer(1,6),Paragraph('<link href="https://1102tools.com/#mcps" color="#008766">Setup and available Claude and ChatGPT installs: 1102tools.com/#mcps</link>',ParagraphStyle('P2Small',parent=styles['small'],spaceAfter=4)),Paragraph('Find a prompt',ParagraphStyle('IndexTitle',parent=styles['section'],fontSize=20,leading=24,spaceBefore=2,spaceAfter=6))]
     toc=TableOfContents();toc.levelStyles=[ParagraphStyle('TOC',fontName='Helvetica',fontSize=9.5,leading=14.2,textColor=NAVY,leftIndent=0,firstLineIndent=0,rightIndent=20,spaceBefore=0)];story+=[toc,Spacer(1,8),Paragraph(DATA['edition']+' edition. Prompt wording and source mappings have been reviewed. Provider data and tool availability can change; this is not a claim that every request was re-run live.',ParagraphStyle('P2Foot',parent=styles['small'],spaceAfter=0)),PageBreak()]
     for sec in DATA['sections']:
@@ -227,6 +227,17 @@ def website(out,pdf,pages):
     structured['@graph'][1]['description'] += ' '+'; '.join(f"{series(found)} {'is' if len(found)==1 else 'are'} available to install from the {label} directory" for label,found in by_directory if found)+'.'
     structured['@graph'][1]['about']=[{'@id':'https://1102tools.com/#mcp-'+server['id']} for server in published]
     structured['@graph'].append({'@type':'Organization','@id':'https://1102tools.com/#organization','name':'1102tools','url':'https://1102tools.com/','sameAs':['https://www.youtube.com/@WhatAmericaBuysTV','https://github.com/1102tools-dev']})
+    structured['@graph'].append({
+        '@type':'WebApplication',
+        '@id':'https://1102tools.com/sam-explorer#app',
+        'name':'SAM.gov Explorer by 1102tools',
+        'url':'https://1102tools.com/sam-explorer',
+        'description':'Free interactive dashboard to search live SAM.gov contract opportunities alongside 6 years of archived solicitations, closed Sources Sought, sole-source J&As, award notices, and tracked daily silent edits. No login or API key required.',
+        'applicationCategory':'BusinessApplication',
+        'operatingSystem':'Web',
+        'isAccessibleForFree':True,
+        'offers':{'@type':'Offer','price':'0','priceCurrency':'USD'},
+        'publisher':{'@id':'https://1102tools.com/#organization'}})
     for server in published:
         structured['@graph'].append({
             '@type':'SoftwareApplication',
@@ -263,7 +274,7 @@ def website(out,pdf,pages):
     (out/'_headers').write_text('/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Cache-Control: public, max-age=0, must-revalidate\n/downloads/*\n  Content-Disposition: inline\n/downloads/1102tools-prompt-guide.pdf\n  Content-Disposition: inline\n  Cache-Control: public, max-age=0, must-revalidate\n')
     (out/'_redirects').write_text('/tools /#mcps 302\n/tools.html /#mcps 302\n/setup /#mcps 302\n/setup.html /#mcps 302\n/examples /#prompts 302\n/examples.html /#prompts 302\n/about / 302\n/about.html / 302\n/install /#mcps 302\n/downloads/1102tools-mcp-prompt-guide.pdf /downloads/1102tools-prompt-guide.pdf 302\n/downloads/1102tools-agent-setup-guide.pdf /#guide 302\n/downloads/1102tools-universal-setup-guide.pdf /#mcps 302\n/.well-known/agent-skills/* /retired-content 302\n/compare / 301\n/compare.html / 301\n')
     (out/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: https://1102tools.com/sitemap.xml\n')
-    dates=lastmods(out);(out/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>https://1102tools.com{url}</loc><lastmod>{d}</lastmod></url>' for url,d in dates.items())+'</urlset>')
+    dates=lastmods(out);dates['/sam-explorer']='2026-12-10';(out/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>https://1102tools.com{url}</loc><lastmod>{d}</lastmod></url>' for url,d in dates.items())+'</urlset>')
     (out/(INDEXNOW_KEY+'.txt')).write_text(INDEXNOW_KEY)
     llms=['# 1102tools','', '> Free, open-source MCP servers and prompts for winning federal contracts: find opportunities, research incumbents and competitors, track recompetes, benchmark labor rates and read the FAR, right inside Claude, ChatGPT, or Google Antigravity (Gemini). Built by a federal contracting officer.','',
         f"No federal agency offers an official MCP server for these nine sources (checked October 29, 2026). The 1102tools servers are free, need no account or user API key when hosted, are listed in the Claude directory ({len(st['directory']['Claude'])} of 9) and the ChatGPT directory ({len(st['directory']['ChatGPT'])} of 9), and work today in Google Antigravity (Gemini) using their hosted URLs. Submissions are pending for the Muse, Grok, and Gemini directories and the Antigravity Marketplace.",'',
@@ -277,7 +288,8 @@ def website(out,pdf,pages):
         '- [MCP source repository]('+MR+'): server implementations, installation, and testing records.',
         "- [Privacy](https://1102tools.com/privacy): 1102tools is one person's free project, not a business. No accounts, cookies, ads or tracking; IP addresses aren't kept and searches aren't logged. Covers CUI, and links to each hosted server's privacy notice.",
         '- [What America buys](https://www.youtube.com/@WhatAmericaBuysTV/shorts): YouTube Shorts with real footage of what the federal government buys, each built on a real contract from USAspending.',
-        "- [Live usage](https://1102tools.com/usage): tool calls across the nine hosted servers in the last 30 full days, by app (Claude, Claude Code, ChatGPT, Codex, Perplexity and other apps). Counted from each server's own log with 1102tools' own test checks left out, and updated daily at 12 a.m. Eastern (days run midnight to midnight Eastern). The same numbers as JSON: https://1102tools.com/data/usage.json.",'',
+        "- [Live usage](https://1102tools.com/usage): tool calls across the nine hosted servers in the last 30 full days, by app (Claude, Claude Code, ChatGPT, Codex, Perplexity and other apps). Counted from each server's own log with 1102tools' own test checks left out, and updated daily at 12 a.m. Eastern (days run midnight to midnight Eastern). The same numbers as JSON: https://1102tools.com/data/usage.json.",
+        "- [SAM.gov Explorer (interactive dashboard)](https://1102tools.com/sam-explorer): free, no-login browser dashboard to explore active SAM.gov contract notices alongside 6 years of archived solicitations, closed Sources Sought, sole-source J&As, award notices, and daily silent edits. Updated nightly.",'',
         *llms_when(),
         *llms_videos(),
         *llms_america_buys(),
@@ -342,7 +354,7 @@ def price_cell(x):
     return f'<strong>{ESC(x["pricing"])}</strong><details class="price-details"><summary>Pricing details</summary>{details}</details>'
 HOSTS={'sam':'sam','usa':'usaspending','calc':'gsa-calc','bls':'bls-oews','travel':'gsa-perdiem','ecfr':'ecfr','acq':'acquisition-gov','fr':'federal-register','regs':'regulations-gov'}
 FRESHNESS={
-    'sam':"Hosted: dated public files, with active opportunities checked every two hours, a rolling 3-year archive of archived notices (with daily in-place edit tracking), exclusions checked every four hours plus an extra check after usual daily publication, and monthly entity registrations checked alongside exclusions. Attachments and notices older than the retention window are not included, and opted-out entities are not in the hosted public mirror. Confirm current registration and deadlines on SAM.gov. Local full edition: live SAM.gov APIs with contract awards and detailed certification, reps/certs, and integrity fields.",
+    'sam':"Hosted: dated public files, with active opportunities checked every two hours, a rolling 6-year archive of archived notices (with daily in-place edit tracking), exclusions checked every four hours plus an extra check after usual daily publication, and monthly entity registrations checked alongside exclusions. Attachments and notices older than the retention window are not included, and opted-out entities are not in the hosted public mirror. Confirm current registration and deadlines on SAM.gov. Local full edition: live SAM.gov APIs with contract awards and detailed certification, reps/certs, and integrity fields.",
     'usa':'Live from USAspending.gov. Repeat answers may be reused for up to 24 hours.',
     'calc':'Live from GSA CALC+. Repeat answers may be reused for up to 12 hours.',
     'bls':'The latest published OEWS release (May 2025).',
@@ -541,7 +553,7 @@ def server_pages(out,css_version):
         if s.get('hosted_edition'):
             notes.append(f'<div class="card-note"><p class="card-note-label">Full local version · free SAM.gov key</p><p><strong>{s["proof"]["tools"]} tools</strong>. Live SAM.gov APIs, plus {ESC(s["full_edition_adds"])}.</p></div>')
         note=f'<section class="wrap compare-section server-notes">{"".join(notes)}</section>' if notes else ''
-        sam_row=('<div class="runway-row"><span>SAM.gov</span><p>Full edition: {{SAM_LOCAL_TOOLS}} tools, free key, no history</p></div>','<div class="runway-row"><span>SAM.gov</span><p>{{SAM_HOSTED_TOOLS}} tools, no key, and history (3 years)</p></div>')
+        sam_row=('<div class="runway-row"><span>SAM.gov</span><p>Full edition: {{SAM_LOCAL_TOOLS}} tools, free key, no history</p></div>','<div class="runway-row"><span>SAM.gov</span><p>{{SAM_HOSTED_TOOLS}} tools, no key, and history (6 years)</p></div>')
         local_tools=f"{s['proof']['tools']} tools"+(', full edition, free key, no history' if s.get('hosted_edition') else '')
         hosted_tools=f"{s['hosted_edition']['tools'] if s.get('hosted_edition') else s['proof']['tools']} tools, no key"+(', and history (3 years)' if s.get('hosted_edition') else '')
         table=home_table((('https://github.com/1102tools-dev/federal-contracting-mcps#local-setup">setup guide</a>. Free keys for SAM.gov, Regulations.gov, and GSA Per Diem',local_href(s)+'">setup guide</a>. '+local_key.rstrip('.')),

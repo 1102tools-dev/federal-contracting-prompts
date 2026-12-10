@@ -5,7 +5,7 @@
 Practical questions for federal opportunities, competitor research, teaming, pricing, and regulations, built for free, open-source MCP servers. Choose the work, install and connect the required MCPs, and replace the bracketed details.
 
 [Browse the readable website](https://1102tools.com/#prompts) · [Download the printable guide](docs/1102tools-mcp-prompt-guide.pdf)<br>
-[Local setup guide](https://github.com/1102tools-dev/federal-contracting-mcps#local-setup) · [YouTube](https://www.youtube.com/@WhatAmericaBuysTV) · [Live usage](https://1102tools.com/usage)
+[Local setup guide](https://github.com/1102tools-dev/federal-contracting-mcps#local-setup) · [YouTube](https://www.youtube.com/@WhatAmericaBuysTV) · [Live usage](https://1102tools.com/usage) · [SAM.gov Explorer (interactive dashboard)](https://1102tools.com/sam-explorer)
 
 ## Start here
 
@@ -24,7 +24,7 @@ All nine are in the Claude and ChatGPT directories as hosted installs.
 
 | MCP | Local setup (desktop) | Claude (hosted) | ChatGPT (hosted) |
 |---|---|---|---|
-| SAM.gov | [Setup guide](https://github.com/1102tools-dev/federal-contracting-mcps/tree/main/servers/sam-gov-mcp#installation) (full 20-tool edition, free key) | [Install](https://claude.ai/directory/sam-gov-by-1102tools) (6-tool edition, no key, 3-year history) | [Install](https://chatgpt.com/plugins/plugin_asdk_app_6ad986ea765081919a8856a5b5233f40) (6-tool edition, no key, 3-year history) |
+| SAM.gov | [Setup guide](https://github.com/1102tools-dev/federal-contracting-mcps/tree/main/servers/sam-gov-mcp#installation) (full 20-tool edition, free key) | [Install](https://claude.ai/directory/sam-gov-by-1102tools) (6-tool edition, no key, 6-year history) | [Install](https://chatgpt.com/plugins/plugin_asdk_app_6ad986ea765081919a8856a5b5233f40) (6-tool edition, no key, 6-year history) |
 | USAspending | [Setup guide](https://github.com/1102tools-dev/federal-contracting-mcps/tree/main/servers/usaspending-gov-mcp#installation) | [Install](https://claude.ai/directory/usaspending-by-1102tools) | [Install](https://chatgpt.com/plugins/plugin_asdk_app_6a9ee668cc248191a0bdb9911b546799) |
 | GSA CALC+ | [Setup guide](https://github.com/1102tools-dev/federal-contracting-mcps/tree/main/servers/gsa-calc-mcp#installation) | [Install](https://claude.ai/directory/gsa-calc-by-1102tools) | [Install](https://chatgpt.com/plugins/plugin_asdk_app_6a9eeeebfa8c81918945df0945276cb1) |
 | BLS OEWS | [Setup guide](https://github.com/1102tools-dev/federal-contracting-mcps/tree/main/servers/bls-oews-mcp#installation) | [Install](https://claude.ai/directory/bls-oews-by-1102tools) | [Install](https://chatgpt.com/plugins/plugin_asdk_app_6ab872bf5360819186af0917c923e57e) |
@@ -44,9 +44,9 @@ All nine are in the Claude and ChatGPT directories as hosted installs.
 | **Privacy** | Runs on your computer. Nothing passes through 1102tools | No tracking. Searches aren't logged and IP addresses aren't kept |
 | **CUI** | Depends on your AI app, not 1102tools. The server only pulls public data, straight from the government site | Depends on your AI app, not 1102tools. The server gets only the search your AI sends, never your chat or files |
 | **Updates** | Manual. Local installs don't update themselves. Ask your AI to update them | Automatic. Always runs the latest release |
-| **SAM.gov** | Full edition: 20 tools, free key, no history | 6 tools, no key, and history (3 years) |
+| **SAM.gov** | Full edition: 20 tools, free key, no history | 6 tools, no key, and history (6 years) |
 
-**Use hosted if** you're on your phone, your work computer blocks installs, or you want SAM.gov's 3-year notice archive, public registration, or exclusion research without a key.
+**Use hosted if** you're on your phone, your work computer blocks installs, or you want SAM.gov's 6-year notice archive, public registration, or exclusion research without a key.
 
 Hosted services temporarily cache some public government responses. Some responses are cached in bounded memory; no conversations or query/result logs are retained. Their code and Cloudflare setup are public in [federal-contracting-mcps](https://github.com/1102tools-dev/federal-contracting-mcps/tree/main/deploy). Cloudflare still handles connection data such as IP addresses, and Claude or ChatGPT handles your conversation under its own privacy policy.
 

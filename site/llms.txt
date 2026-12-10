@@ -16,6 +16,7 @@ No federal agency offers an official MCP server for these nine sources (checked 
 - [Privacy](https://1102tools.com/privacy): 1102tools is one person's free project, not a business. No accounts, cookies, ads or tracking; IP addresses aren't kept and searches aren't logged. Covers CUI, and links to each hosted server's privacy notice.
 - [What America buys](https://www.youtube.com/@WhatAmericaBuysTV/shorts): YouTube Shorts with real footage of what the federal government buys, each built on a real contract from USAspending.
 - [Live usage](https://1102tools.com/usage): tool calls across the nine hosted servers in the last 30 full days, by app (Claude, Claude Code, ChatGPT, Codex, Perplexity and other apps). Counted from each server's own log with 1102tools' own test checks left out, and updated daily at 12 a.m. Eastern (days run midnight to midnight Eastern). The same numbers as JSON: https://1102tools.com/data/usage.json.
+- [SAM.gov Explorer (interactive dashboard)](https://1102tools.com/sam-explorer): free, no-login browser dashboard to explore active SAM.gov contract notices alongside 6 years of archived solicitations, closed Sources Sought, sole-source J&As, award notices, and daily silent edits. Updated nightly.
 
 ## When to use 1102tools
 
@@ -160,7 +161,7 @@ No affiliation with or endorsement by a federal agency is claimed.
 | Privacy | Runs on your computer. Nothing passes through 1102tools | No tracking. Searches aren't logged and IP addresses aren't kept |
 | CUI | Depends on your AI app, not 1102tools. The server only pulls public data, straight from the government site | Depends on your AI app, not 1102tools. The server gets only the search your AI sends, never your chat or files |
 | Updates | Manual. Local installs don't update themselves. Ask your AI to update them | Automatic. Always runs the latest release |
-| SAM.gov | Full edition: 20 tools, free key, no history | 6 tools, no key, and history (3 years) |
+| SAM.gov | Full edition: 20 tools, free key, no history | 6 tools, no key, and history (6 years) |
 
 Hosted addresses for AI apps that connect by URL:
 
@@ -206,7 +207,7 @@ Hosted addresses for AI apps that connect by URL:
 - Is it official? No. 1102tools is independent and built by a federal contracting officer; no agency is affiliated with it or endorses it. No agency offers an official MCP server for these sources (see the status section above).
 - Do I need an API key? Not for hosted use. Local SAM.gov (full edition) and Regulations.gov require free agency keys. Local GSA Per Diem needs one only for city names its bundled Census and county data can't place, or years before FY2021; ZIP, state, M&IE, city-plus-county and most city-name lookups need none. The other six require none.
 - How current is the data?
-  - SAM.gov: Hosted: dated public files, with active opportunities checked every two hours, a rolling 3-year archive of archived notices (with daily in-place edit tracking), exclusions checked every four hours plus an extra check after usual daily publication, and monthly entity registrations checked alongside exclusions. Attachments and notices older than the retention window are not included, and opted-out entities are not in the hosted public mirror. Confirm current registration and deadlines on SAM.gov. Local full edition: live SAM.gov APIs with contract awards and detailed certification, reps/certs, and integrity fields.
+  - SAM.gov: Hosted: dated public files, with active opportunities checked every two hours, a rolling 6-year archive of archived notices (with daily in-place edit tracking), exclusions checked every four hours plus an extra check after usual daily publication, and monthly entity registrations checked alongside exclusions. Attachments and notices older than the retention window are not included, and opted-out entities are not in the hosted public mirror. Confirm current registration and deadlines on SAM.gov. Local full edition: live SAM.gov APIs with contract awards and detailed certification, reps/certs, and integrity fields.
   - USAspending: Live from USAspending.gov. Repeat answers may be reused for up to 24 hours.
   - GSA CALC+: Live from GSA CALC+. Repeat answers may be reused for up to 12 hours.
   - BLS OEWS: The latest published OEWS release (May 2025).
