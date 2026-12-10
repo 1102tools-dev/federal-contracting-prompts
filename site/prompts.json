@@ -1,14 +1,14 @@
 {
   "edition": "December 2026",
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "title": "1102tools MCP Prompt Guide",
   "servers": [
     {
       "id": "sam",
       "name": "SAM.gov",
       "slug": "sam-gov-mcp",
-      "description": "Active and 3-year archived contract opportunities, entity registrations, SBA certifications, and exclusions.",
-      "best_for": "Finding open opportunities, searching 3 years of archived notices and sole-source J&As, and tracking deadline or set-aside changes. The full local version looks up contract award records too.",
+      "description": "Active and 6-year archived contract opportunities, entity registrations, SBA certifications, and exclusions.",
+      "best_for": "Finding open opportunities, searching 6 years of archived notices and sole-source J&As, and tracking deadline or set-aside changes. The full local version looks up contract award records too.",
       "access": "Local full edition: free SAM.gov key. Hosted: no key",
       "url": "https://github.com/1102tools-dev/federal-contracting-mcps/tree/main/servers/sam-gov-mcp",
       "directories": {
@@ -18,9 +18,9 @@
       "hosted_edition": {
         "status": "listed",
         "tools": 6,
-        "summary": "searching and reading active and 3-year archived contract opportunities, award notices, and justifications (with daily in-place edit history); looking up public entity registrations by UEI or CAGE and searching by name, NAICS, state, business/SBA certification codes, and active status; checking exclusions by UEI, CAGE, or name",
-        "source": "SAM.gov's public files: daily opportunities checked every two hours (plus a rolling 3-year archive from SAM.gov's fiscal-year archive files and daily edit tracking), exclusions checked every four hours with an extra check after usual daily publication, and monthly entity registrations checked alongside exclusions; unchanged files write no rows. Answers report source file names and dates, and entities that opted out of public display are not included in the hosted public mirror",
-        "version": "1.2.0"
+        "summary": "searching and reading active and 6-year archived contract opportunities, award notices, and justifications (with daily in-place edit history); looking up public entity registrations by UEI or CAGE and searching by name, NAICS, state, business/SBA certification codes, and active status; checking exclusions by UEI, CAGE, or name",
+        "source": "SAM.gov's public files: daily opportunities checked every two hours (plus a rolling 6-year archive from SAM.gov's fiscal-year archive files and daily edit tracking), exclusions checked every four hours with an extra check after usual daily publication, and monthly entity registrations checked alongside exclusions; unchanged files write no rows. Answers report source file names and dates, and entities that opted out of public display are not included in the hosted public mirror",
+        "version": "1.2.2"
       },
       "full_edition_adds": "contract awards, subawards, reps and certs, and past terminations and legal proceedings",
       "proof": {
@@ -392,7 +392,7 @@
         "sam"
       ],
       "in_pdf": true,
-      "sam_edition_note": "Hosted SAM.gov includes 3 years of archived notices after the 15-day post-deadline active cutoff; Local full queries live SAM.gov APIs."
+      "sam_edition_note": "Hosted SAM.gov includes 6 years of archived notices after the 15-day post-deadline active cutoff; Local full queries live SAM.gov APIs."
     },
     {
       "id": "p09",
@@ -413,7 +413,7 @@
         "sam"
       ],
       "in_pdf": true,
-      "sam_edition_note": "Hosted SAM.gov searches active award notices plus 3 years of archived award notices past SAM.gov's 30-day active window; Local full also queries contract award records."
+      "sam_edition_note": "Hosted SAM.gov searches active award notices plus 6 years of archived award notices past SAM.gov's 30-day active window; Local full also queries contract award records."
     },
     {
       "id": "p11",
@@ -424,7 +424,7 @@
         "sam"
       ],
       "in_pdf": true,
-      "sam_edition_note": "Hosted SAM.gov retains 3 years of archived notices so 90-day lookbacks include closed postings that aged out of active search."
+      "sam_edition_note": "Hosted SAM.gov retains 6 years of archived notices so 90-day lookbacks include closed postings that aged out of active search."
     },
     {
       "id": "p58",
@@ -435,7 +435,7 @@
         "sam"
       ],
       "in_pdf": true,
-      "sam_edition_note": "Hosted SAM.gov searches 3 years of archived notices across titles and full descriptions; Local full does not include the 3-year notice archive."
+      "sam_edition_note": "Hosted SAM.gov searches 6 years of archived notices across titles and full descriptions; Local full does not include the 6-year notice archive."
     },
     {
       "id": "p59",
@@ -446,7 +446,7 @@
         "sam"
       ],
       "in_pdf": true,
-      "sam_edition_note": "Hosted SAM.gov links active and 3-year archived notices under the same solicitation number and logs daily in-place edits going forward."
+      "sam_edition_note": "Hosted SAM.gov links active and 6-year archived notices under the same solicitation number and logs daily in-place edits going forward."
     },
     {
       "id": "p12",
@@ -510,15 +510,15 @@
     },
     {
       "id": "p60",
-      "title": "Three-year sole-source J&A and renewal check",
+      "title": "Six-year sole-source J&A and renewal check",
       "category": "recompete-radar",
-      "text": "Search 3 years of active and archived SAM.gov Justification (J&A) and Special Notice postings mentioning [PRODUCT OR REQUIREMENT] under NAICS [NAICS], checking full descriptions as well as titles. List each sole-source notice with agency, date, cited vendor or product, and SAM.gov link. Then check USAspending for matching awards at those agencies to find recorded end dates so I can prepare before the next renewal or pull real J&A precedents. Keep notice claims separate from confirmed USAspending awards.",
+      "text": "Search 6 years of active and archived SAM.gov Justification (J&A) and Special Notice postings mentioning [PRODUCT OR REQUIREMENT] under NAICS [NAICS], checking full descriptions as well as titles. List each sole-source notice with agency, date, cited vendor or product, and SAM.gov link. Then check USAspending for matching awards at those agencies to find recorded end dates so I can prepare before the next renewal or pull real J&A precedents. Keep notice claims separate from confirmed USAspending awards.",
       "mcps": [
         "sam",
         "usa"
       ],
       "in_pdf": true,
-      "sam_edition_note": "Hosted SAM.gov searches 3 years of archived J&A titles and descriptions (16,200+ justifications versus SAM.gov's 30-day active window)."
+      "sam_edition_note": "Hosted SAM.gov searches 6 years of archived J&A titles and descriptions (33,500+ justifications versus SAM.gov's 30-day active window)."
     },
     {
       "id": "p18",
@@ -639,12 +639,12 @@
       "id": "p61",
       "title": "How an agency solicits and sets aside your work",
       "category": "market-and-agency-intel",
-      "text": "Using 3 years of active and archived SAM.gov notices for NAICS [NAICS] at [AGENCY], summarize postings by notice type and by set-aside category. Compare how many Sources Sought notices were posted versus Solicitations and Combined Synopsis/Solicitations, and identify which small-business set-asides (8(a), SDVOSB, WOSB, HUBZone, or total small business) that agency actually uses on solicitations. Explain that notice counts measure solicitation activity, not obligation dollars or task orders placed on closed vehicles.",
+      "text": "Using 6 years of active and archived SAM.gov notices for NAICS [NAICS] at [AGENCY], summarize postings by notice type and by set-aside category. Compare how many Sources Sought notices were posted versus Solicitations and Combined Synopsis/Solicitations, and identify which small-business set-asides (8(a), SDVOSB, WOSB, HUBZone, or total small business) that agency actually uses on solicitations. Explain that notice counts measure solicitation activity, not obligation dollars or task orders placed on closed vehicles.",
       "mcps": [
         "sam"
       ],
       "in_pdf": true,
-      "sam_edition_note": "Hosted SAM.gov summarizes across active notices plus 3 years of archived postings; Local full covers active and recent API windows only."
+      "sam_edition_note": "Hosted SAM.gov summarizes across active notices plus 6 years of archived postings; Local full covers active and recent API windows only."
     },
     {
       "id": "p30",

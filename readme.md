@@ -75,7 +75,7 @@ A prompt does not install an MCP. Connect every source listed under **Required M
 
 | Source | What it provides | Access |
 |---|---|---|
-| [SAM.gov](https://github.com/1102tools-dev/federal-contracting-mcps/tree/main/servers/sam-gov-mcp) | Active and 3-year archived contract opportunities, entity registrations, SBA certifications, and exclusions. | Local full edition: free SAM.gov key. Hosted: no key |
+| [SAM.gov](https://github.com/1102tools-dev/federal-contracting-mcps/tree/main/servers/sam-gov-mcp) | Active and 6-year archived contract opportunities, entity registrations, SBA certifications, and exclusions. | Local full edition: free SAM.gov key. Hosted: no key |
 | [USAspending](https://github.com/1102tools-dev/federal-contracting-mcps/tree/main/servers/usaspending-gov-mcp) | Contracts, grants, loans, recipients, agencies, and subawards. | No user API key |
 | [GSA CALC+](https://github.com/1102tools-dev/federal-contracting-mcps/tree/main/servers/gsa-calc-mcp) | Awarded labor-category ceiling rates and comparison data. | No user API key |
 | [BLS OEWS](https://github.com/1102tools-dev/federal-contracting-mcps/tree/main/servers/bls-oews-mcp) | Occupational wages by geography and data year from the Bureau of Labor Statistics. | No user API key |
@@ -224,7 +224,7 @@ limits or missing pages instead of treating a partial search as complete.
 
 **Required MCPs:** [SAM.gov](https://github.com/1102tools-dev/federal-contracting-mcps/tree/main/servers/sam-gov-mcp)
 
-**Edition:** Hosted SAM.gov includes 3 years of archived notices after the 15-day post-deadline active cutoff; Local full queries live SAM.gov APIs.
+**Edition:** Hosted SAM.gov includes 6 years of archived notices after the 15-day post-deadline active cutoff; Local full queries live SAM.gov APIs.
 
 <a id="p09"></a>
 ### Read one opportunity properly
@@ -253,7 +253,7 @@ immediately.
 
 **Required MCPs:** [SAM.gov](https://github.com/1102tools-dev/federal-contracting-mcps/tree/main/servers/sam-gov-mcp)
 
-**Edition:** Hosted SAM.gov searches active award notices plus 3 years of archived award notices past SAM.gov's 30-day active window; Local full also queries contract award records.
+**Edition:** Hosted SAM.gov searches active award notices plus 6 years of archived award notices past SAM.gov's 30-day active window; Local full also queries contract award records.
 
 <a id="p11"></a>
 ### One agency's postings
@@ -268,7 +268,7 @@ filter; command names may miss subordinate field offices.
 
 **Required MCPs:** [SAM.gov](https://github.com/1102tools-dev/federal-contracting-mcps/tree/main/servers/sam-gov-mcp)
 
-**Edition:** Hosted SAM.gov retains 3 years of archived notices so 90-day lookbacks include closed postings that aged out of active search.
+**Edition:** Hosted SAM.gov retains 6 years of archived notices so 90-day lookbacks include closed postings that aged out of active search.
 
 <a id="p58"></a>
 ### Track down a delayed buy from an old Sources Sought
@@ -285,7 +285,7 @@ solicitation when the RFP drops.
 
 **Required MCPs:** [SAM.gov](https://github.com/1102tools-dev/federal-contracting-mcps/tree/main/servers/sam-gov-mcp)
 
-**Edition:** Hosted SAM.gov searches 3 years of archived notices across titles and full descriptions; Local full does not include the 3-year notice archive.
+**Edition:** Hosted SAM.gov searches 6 years of archived notices across titles and full descriptions; Local full does not include the 6-year notice archive.
 
 <a id="p59"></a>
 ### Full lifecycle and edit trail for one solicitation
@@ -301,7 +301,7 @@ live on the linked SAM.gov page.
 
 **Required MCPs:** [SAM.gov](https://github.com/1102tools-dev/federal-contracting-mcps/tree/main/servers/sam-gov-mcp)
 
-**Edition:** Hosted SAM.gov links active and 3-year archived notices under the same solicitation number and logs daily in-place edits going forward.
+**Edition:** Hosted SAM.gov links active and 6-year archived notices under the same solicitation number and logs daily in-place edits going forward.
 
 <a id="competitor-intelligence"></a>
 ## Research competitors
@@ -395,10 +395,10 @@ plans.
 **Required MCPs:** [USAspending](https://github.com/1102tools-dev/federal-contracting-mcps/tree/main/servers/usaspending-gov-mcp)
 
 <a id="p60"></a>
-### Three-year sole-source J&A and renewal check
+### Six-year sole-source J&A and renewal check
 
 ```text
-Search 3 years of active and archived SAM.gov Justification (J&A) and Special Notice
+Search 6 years of active and archived SAM.gov Justification (J&A) and Special Notice
 postings mentioning [PRODUCT OR REQUIREMENT] under NAICS [NAICS], checking full
 descriptions as well as titles. List each sole-source notice with agency, date,
 cited vendor or product, and SAM.gov link. Then check USAspending for matching
@@ -409,7 +409,7 @@ USAspending awards.
 
 **Required MCPs:** [SAM.gov](https://github.com/1102tools-dev/federal-contracting-mcps/tree/main/servers/sam-gov-mcp) + [USAspending](https://github.com/1102tools-dev/federal-contracting-mcps/tree/main/servers/usaspending-gov-mcp)
 
-**Edition:** Hosted SAM.gov searches 3 years of archived J&A titles and descriptions (16,200+ justifications versus SAM.gov's 30-day active window).
+**Edition:** Hosted SAM.gov searches 6 years of archived J&A titles and descriptions (33,500+ justifications versus SAM.gov's 30-day active window).
 
 <a id="vetting-and-teaming"></a>
 ## Vet companies and find teammates
@@ -589,7 +589,7 @@ an active vehicle has no orders solely from an empty response.
 ### How an agency solicits and sets aside your work
 
 ```text
-Using 3 years of active and archived SAM.gov notices for NAICS [NAICS] at [AGENCY],
+Using 6 years of active and archived SAM.gov notices for NAICS [NAICS] at [AGENCY],
 summarize postings by notice type and by set-aside category. Compare how many
 Sources Sought notices were posted versus Solicitations and Combined
 Synopsis/Solicitations, and identify which small-business set-asides (8(a), SDVOSB,
@@ -600,7 +600,7 @@ task orders placed on closed vehicles.
 
 **Required MCPs:** [SAM.gov](https://github.com/1102tools-dev/federal-contracting-mcps/tree/main/servers/sam-gov-mcp)
 
-**Edition:** Hosted SAM.gov summarizes across active notices plus 3 years of archived postings; Local full covers active and recent API windows only.
+**Edition:** Hosted SAM.gov summarizes across active notices plus 6 years of archived postings; Local full covers active and recent API windows only.
 
 <a id="speaking-the-governments-codes"></a>
 ## Find the right codes
