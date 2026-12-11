@@ -70,7 +70,7 @@ def hero_proof():
         '<li hidden><a href="/usage"><strong data-usage-total></strong><span>tool calls<br>this month →</span></a></li></ul>'
         '<div class="directory-proof"><span class="badge-col">'+''.join(f'<span class="badge badge-listed">IN THE {label.upper()}<br class="mbr"> DIRECTORY</span>' for label in listed_in)
         +'<a class="badge badge-listed badge-link" href="#mcps">WORKS IN ANTIGRAVITY (GEMINI)</a></span>'
-        +'<span class="soon-card"><span class="soon-kicker">COMING SOON</span><span class="soon-items">Muse, Grok &amp; Gemini directories<br>Antigravity Marketplace</span></span></div>')
+        +'<span class="soon-card"><span class="soon-kicker">COMING SOON</span><span class="soon-items">Automated SAM.gov email alerts</span></span></div>')
 def source_ids(p):return p['mcps']
 def edition_requirement(p):return p.get('sam_edition_note') or ('This prompt needs the Local full SAM.gov edition for live API or detailed certification/integrity fields.' if p.get('requires_local_full_sam') else '')
 def requirement_text(p):return 'Required MCPs: '+names(p)+'. '+edition_requirement(p)
