@@ -17,7 +17,7 @@ No federal agency offers an official MCP server for these nine sources (checked 
 - [What America buys](https://www.youtube.com/@WhatAmericaBuysTV/shorts): YouTube Shorts with real footage of what the federal government buys, each built on a real contract from USAspending.
 - [Live usage](https://1102tools.com/usage): tool calls across the nine hosted servers in the last 30 full days, by app (Claude, Claude Code, ChatGPT, Codex, Perplexity and other apps). Counted from each server's own log with 1102tools' own test checks left out, and updated daily at 12 a.m. Eastern (days run midnight to midnight Eastern). The same numbers as JSON: https://1102tools.com/data/usage.json.
 - [SAM.gov Explorer (interactive dashboard)](https://1102tools.com/sam-explorer): free, no-login browser dashboard to explore active SAM.gov contract notices alongside 6 years of archived solicitations, closed Sources Sought, sole-source J&As, award notices, and daily silent edits. Updated nightly.
-- [Bulk SAM.gov download page](https://1102tools.com/sam-downloads): direct no-login links to GSA's official public bulk CSV extracts for active contract opportunities (~233 MB) and FY2021–FY2026 archived fiscal-year files (~1.1 GB each), plus SAM.gov Data Services folders, SAM.gov Explorer, hosted MCP setup, and SAM.gov AI demo videos.
+- [Bulk SAM.gov download page](https://1102tools.com/sam-downloads): direct no-login links to GSA's official public bulk CSV extracts for active contract opportunities (~233 MB) and FY2021–FY2027 archived fiscal-year files (plus GSA's archive folder back to FY1998) for GovCon capture research, recompete analysis, analytics, and AI/RAG/LLM ingestion, alongside SAM.gov Explorer, hosted MCP setup, and SAM.gov AI demo videos.
 
 ## When to use 1102tools
 
