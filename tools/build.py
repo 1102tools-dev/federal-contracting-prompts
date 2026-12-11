@@ -538,7 +538,7 @@ def server_pages(out,css_version):
         description=f"Free {name} MCP server for Claude, ChatGPT, Google Antigravity (Gemini) and other AI apps. {s['description']} Hosted with no account or API key, or run it locally. Open source."
         install=''.join(f'<a class="button primary" href="{url}">Install in {label} <span aria-hidden="true">→</span></a>' for label,url in found)
         install+=''.join(f'<span class="directory-soon">Coming soon to {label}</span>' for key,label in DIRECTORIES if not s['directories'].get(key))
-        install='<div id="install" class="page-install">'+install+f'<a class="button" href="#antigravity">Install in Antigravity <span aria-hidden="true">↓</span></a><a class="button" href="{local_href(s)}">Local setup <span aria-hidden="true">→</span></a></div>'
+        install='<div id="install" class="page-install">'+install+f'<a class="button" id="antigravity-btn" href="#antigravity" aria-expanded="false" aria-controls="antigravity">Install in Antigravity <span aria-hidden="true">↓</span></a><a class="button" href="{local_href(s)}">Local setup <span aria-hidden="true">→</span></a></div>'
         tools=f"<strong>{s['hosted_edition']['tools']}</strong> tools hosted · <strong>{s['proof']['tools']}</strong> in the full local edition" if s.get('hosted_edition') else f"<strong>{s['proof']['tools']}</strong> tools"
         local_key=LOCAL_KEYS.get(sid,'No API key needed.')
         glance=[tools,'<strong>Free</strong> · MIT license','<strong>No API key</strong> when hosted',f'In the {where} {"directories" if len(found)>1 else "directory"}',

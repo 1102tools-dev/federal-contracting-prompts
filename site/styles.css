@@ -100,7 +100,9 @@ nav a[aria-current="page"]{color:var(--green);font-weight:600}
 .page-install .button.primary{background:var(--green);color:#fff;border-color:var(--green)}
 .page-install .button.primary:hover{background:#056648}
 .page-install .directory-soon{font-size:13px;color:var(--muted);padding:0 6px}
+.page-install .button[aria-expanded="true"]{background:#e4f1e9;border-color:var(--green)}
 .hosted-address{max-width:720px;background:var(--raised);border:1px solid var(--line);border-radius:8px;padding:18px 20px}
+.hosted-address[hidden]{display:none}
 .hosted-address .eyebrow{margin-bottom:8px}
 .hosted-address code{display:block;font:15px/1.5 var(--mono);color:var(--text);word-break:break-all}
 .hosted-address p code{display:inline;font:12.5px/1.5 var(--mono);color:var(--text);word-break:normal}
