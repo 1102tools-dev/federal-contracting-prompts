@@ -207,7 +207,6 @@ def website(out,pdf,pages):
         note=f'<div class="card-note"><p class="card-note-label">{label}</p><p>{ESC(text)}</p>'+card_more(s['id'])+((f'<a href="{href}">{link} below <span aria-hidden="true">↓</span></a>' if href.startswith('#') else f'<a href="{href}">{link} <span aria-hidden="true">→</span></a>') if href else '')+'</div>' if label else ''
         rank=MOST_USED.get(s['id'])
         sash=f'<span class="rank-sash rank-{rank}">#{rank} most used</span>' if rank else ''
-        head=f'<article class="server-card{" ranked" if rank else ""}" id="mcp-{s["id"]}">{sash}<div class="badges">{badges}</div><h3>{ESC(s["name"])}</h3>{full_name}<p class="best-for"><span>Best for</span>{ESC(s["best_for"])}</p><p>{ESC(s["description"])}</p>{note}'
         access=ESC(s.get('card_access',s['access']))
         demo=f'<a class="demo-link" href="{s["demo"]}" aria-haspopup="dialog">Watch the demo ▶</a>' if s.get('demo') else ''
         demo=f'<div class="card-actions">{demo}<a class="learn-link" href="{page_url(s["id"])}" aria-label="Learn more about the {ESC(s["name"],quote=True)} MCP server">Learn more <span aria-hidden="true">→</span></a></div>'
@@ -215,9 +214,18 @@ def website(out,pdf,pages):
             he=s['hosted_edition']
             full=(f'<div class="card-note"><p class="card-note-label">Full local version · free SAM.gov key</p>'
                 f'<p><strong>{s["proof"]["tools"]} tools</strong>. Live SAM.gov APIs, plus {ESC(s["full_edition_adds"])}.</p></div>')
-            cards.append(head+f'{full}<ul class="card-proof"><li><strong>{he["tools"]}</strong> tools</li></ul><small>{access}</small>{directory}{demo}</article>')
+            proof_html=f'<ul class="card-proof"><li><strong>{he["tools"]}</strong> tools</li></ul>'
         else:
-            cards.append(head+f'{proof_list(s)}<small>{access}</small>{directory}{demo}</article>')
+            full=''
+            proof_html=proof_list(s)
+        if rank:
+            notes_block=f'<div class="ranked-notes">{note}{full}</div>' if (note and full) else (note or full)
+            main_col=f'<div class="ranked-main"><div class="badges">{badges}</div><h3>{ESC(s["name"])}</h3>{full_name}<p class="best-for"><span>Best for</span>{ESC(s["best_for"])}</p><p>{ESC(s["description"])}</p>{notes_block}</div>'
+            side_col=f'<div class="ranked-side">{proof_html}<small>{access}</small>{directory}{demo}</div>'
+            cards.append(f'<article class="server-card ranked" id="mcp-{s["id"]}">{sash}{main_col}{side_col}</article>')
+        else:
+            head=f'<article class="server-card" id="mcp-{s["id"]}"><div class="badges">{badges}</div><h3>{ESC(s["name"])}</h3>{full_name}<p class="best-for"><span>Best for</span>{ESC(s["best_for"])}</p><p>{ESC(s["description"])}</p>{note}{full}'
+            cards.append(head+f'{proof_html}<small>{access}</small>{directory}{demo}</article>')
     structured={"@context":"https://schema.org","@graph":[
         {"@type":"WebSite","@id":"https://1102tools.com/#website","url":"https://1102tools.com/","name":"1102tools","description":"Free, independent federal contracting MCP servers and practical prompts.","inLanguage":"en","publisher":{"@id":"https://1102tools.com/#organization"}},
         {"@type":"CollectionPage","@id":"https://1102tools.com/#webpage","url":"https://1102tools.com/","name":"1102tools | Free federal contracting MCPs and prompts","description":f"{PROMPT_COUNT} prompts for nine free MCP sources. Directory installs need no 1102tools account or user API key. Install and connect the required MCPs before running a prompt.","isPartOf":{"@id":"https://1102tools.com/#website"},"dateModified":DATA['website_updated'],"inLanguage":"en","mainEntity":{"@type":"ItemList","numberOfItems":len(DATA['prompts']),"itemListElement":[{"@type":"ListItem","position":i,"item":{"@type":"CreativeWork","name":p['title'],"url":"https://1102tools.com/#"+p['id'],"description":requirement_text(p)+" "+p['text']}} for i,p in enumerate(DATA['prompts'],1)]}}]}

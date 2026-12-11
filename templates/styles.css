@@ -190,3 +190,16 @@ nav a[aria-current="page"]{color:var(--green);font-weight:600}
 .bulk-dl-btn{flex:0 0 auto;padding:7px 11px;border-radius:6px;background:var(--green);color:#fff;font-size:12.5px;font-weight:700;white-space:nowrap}
 .bulk-dl-strip:hover .bulk-dl-btn{background:#006348}
 @media(max-width:560px){.bulk-dl-strip{padding:12px;gap:10px}.bulk-dl-icon{flex:0 0 40px;height:40px;font-size:11px}.bulk-dl-copy strong{font-size:14px}.bulk-dl-sub{font-size:11.5px}.bulk-dl-btn{padding:6px 9px;font-size:12px}}
+/* Top 3 flagship MCP cards: full-width horizontal 2-column cards on desktop; remaining 6 stay 3-across below */
+.server-card.ranked{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:24px 32px;align-items:start;padding:26px 28px}
+.server-card.ranked .badges{padding-right:0}
+.server-card.ranked .ranked-main{min-width:0;display:flex;flex-direction:column}
+.server-card.ranked .ranked-main>p{margin:0 0 14px}
+.server-card.ranked .ranked-notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:4px}
+.server-card.ranked .ranked-notes .card-note{margin:0}
+.server-card.ranked .ranked-main>.card-note{margin:4px 0 0}
+.server-card.ranked .ranked-side{min-width:0;display:flex;flex-direction:column;border-left:1px solid var(--line);padding-left:28px;padding-right:42px;padding-top:14px}
+.server-card.ranked .ranked-side .card-proof{border-top:0;padding-top:0;margin:0 0 4px}
+.server-card.ranked .ranked-side>small{margin:0 0 10px;display:block}
+.server-card.ranked .ranked-side .directory-links{margin-top:0;margin-bottom:14px}
+@media(max-width:960px){.server-card.ranked{grid-template-columns:1fr;gap:18px;padding:22px 20px}.server-card.ranked .badges{padding-right:64px}.server-card.ranked .ranked-notes{grid-template-columns:1fr}.server-card.ranked .ranked-side{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-right:0;padding-top:16px}}
