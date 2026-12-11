@@ -45,7 +45,7 @@ All nine are in the Claude and ChatGPT directories as hosted installs.
 | **Privacy** | Runs on your computer. Nothing passes through 1102tools | No tracking. Searches aren't logged and IP addresses aren't kept |
 | **CUI** | Depends on your AI app, not 1102tools. The server only pulls public data, straight from the government site | Depends on your AI app, not 1102tools. The server gets only the search your AI sends, never your chat or files |
 | **Updates** | Manual. Local installs don't update themselves. Ask your AI to update them | Automatic. Always runs the latest release |
-| **SAM.gov** | Full edition: 20 tools, free key, no history (use bulk downloads or SAM.gov Explorer) | 6 tools, no key, and history (6 years) |
+| **SAM.gov** | Full edition: 20 tools, free key, no history (use [SAM.gov Explorer](https://1102tools.com/sam-explorer) or [bulk downloads](https://1102tools.com/sam-downloads)) | 6 tools, no key, and history (6 years) |
 
 **Use hosted if** you're on your phone, your work computer blocks installs, or you want SAM.gov's 6-year notice archive, public registration, or exclusion research without a key.
 

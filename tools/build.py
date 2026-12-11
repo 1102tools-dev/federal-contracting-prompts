@@ -49,7 +49,7 @@ LOCAL_VS_HOSTED=(
     ('Privacy','Runs on your computer. Nothing passes through 1102tools',"No tracking. Searches aren't logged and IP addresses aren't kept"),
     ('CUI','Depends on your AI app, not 1102tools. The server only pulls public data, straight from the government site','Depends on your AI app, not 1102tools. The server gets only the search your AI sends, never your chat or files'),
     ('Updates',"Manual. Local installs don't update themselves. Ask your AI to update them",'Automatic. Always runs the latest release'),
-    ('SAM.gov',f'Full edition: {SERVERS["sam"]["proof"]["tools"]} tools, free key, no history (use bulk downloads or SAM.gov Explorer)',f'{SERVERS["sam"]["hosted_edition"]["tools"]} tools, no key, and history (6 years)'))
+    ('SAM.gov',f'Full edition: {SERVERS["sam"]["proof"]["tools"]} tools, free key, no history (use [SAM.gov Explorer](https://1102tools.com/sam-explorer) or [bulk downloads](https://1102tools.com/sam-downloads))',f'{SERVERS["sam"]["hosted_edition"]["tools"]} tools, no key, and history (6 years)'))
 def listed(s):return [(label,s['directories'][key]) for key,label in DIRECTORIES if s.get('directories',{}).get(key)]
 def series(items,conj='and'):return items[0] if len(items)==1 else f' {conj} '.join(items) if len(items)==2 else ', '.join(items[:-1])+f', {conj} '+items[-1]
 MONTHS=('January','February','March','April','May','June','July','August','September','October','November','December')
@@ -564,8 +564,8 @@ def server_pages(out,css_version):
         if s.get('hosted_edition'):
             notes.append(f'<div class="card-note"><p class="card-note-label">Full local version · free SAM.gov key</p><p><strong>{s["proof"]["tools"]} tools</strong>. Live SAM.gov APIs, plus {ESC(s["full_edition_adds"])}.</p></div>')
         note=f'<section class="wrap compare-section server-notes">{"".join(notes)}</section>' if notes else ''
-        sam_row=('<div class="runway-row"><span>SAM.gov</span><p>Full edition: {{SAM_LOCAL_TOOLS}} tools, free key, no history (use <a href="/sam-downloads">bulk downloads</a> or <a href="/sam-explorer">SAM.gov Explorer</a>)</p></div>','<div class="runway-row"><span>SAM.gov</span><p>{{SAM_HOSTED_TOOLS}} tools, no key, and history (6 years)</p></div>')
-        local_tools=f"{s['proof']['tools']} tools"+(', full edition, free key, no history (use <a href="/sam-downloads">bulk downloads</a> or <a href="/sam-explorer">SAM.gov Explorer</a>)' if s.get('hosted_edition') else '')
+        sam_row=('<div class="runway-row"><span>SAM.gov</span><p>Full edition: {{SAM_LOCAL_TOOLS}} tools, free key, no history (use <a href="/sam-explorer">SAM.gov Explorer</a> or <a href="/sam-downloads">bulk downloads</a>)</p></div>','<div class="runway-row"><span>SAM.gov</span><p>{{SAM_HOSTED_TOOLS}} tools, no key, and history (6 years)</p></div>')
+        local_tools=f"{s['proof']['tools']} tools"+(', full edition, free key, no history (use <a href="/sam-explorer">SAM.gov Explorer</a> or <a href="/sam-downloads">bulk downloads</a>)' if s.get('hosted_edition') else '')
         hosted_tools=f"{s['hosted_edition']['tools'] if s.get('hosted_edition') else s['proof']['tools']} tools, no key"+(', and history (6 years)' if s.get('hosted_edition') else '')
         table=home_table((('https://github.com/1102tools-dev/federal-contracting-mcps#local-setup">setup guide</a>. Free keys for SAM.gov, Regulations.gov, and GSA Per Diem',local_href(s)+'">setup guide</a>. '+local_key.rstrip('.')),
             ('<a class="runway-link" href="https://github.com/1102tools-dev/federal-contracting-mcps#local-setup">','<a class="runway-link" href="'+local_href(s)+'">'),
