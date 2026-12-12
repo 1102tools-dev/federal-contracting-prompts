@@ -10,7 +10,19 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const day=s=>new Date(s+'T00:00:00Z');
 const dateLabel=(s,opts)=>day(s).toLocaleDateString('en-US',Object.assign({timeZone:'UTC'},opts));
 
+function phoneBreakdown(sums,grand){
+  // Phones get one share bar and a grouped list instead of the pie: each company once, with its apps beneath it.
+  const share=n=>100*n/grand<0.5?'<1%':Math.round(100*n/grand)+'%';
+  const bar=APPS.filter(([k])=>sums[k]).map(([key,label,color])=>`<i style="flex:${sums[key]};background:${color}" title="${label}: ${fmt(sums[key])}"></i>`).join('');
+  const groups=FAMILIES.map(([name,keys])=>[name,keys,keys.reduce((s,k)=>s+sums[k],0)]).sort((a,b)=>b[2]-a[2]).map(([name,keys,n])=>{
+    const apps=keys.length>1?'<div class="usage-group-apps">'+keys.map(k=>{const a=APPS.find(x=>x[0]===k);return `<span><i style="background:${a[2]}"></i>${a[1]} <b>${fmt(sums[k])}</b></span>`}).join('')+'</div>':'';
+    return `<li style="--u:${COLOR[keys[0]]}"><div class="usage-group-head"><span>${name}</span><b>${fmt(n)}</b><small>${share(n)}</small></div>${apps}</li>`;
+  }).join('');
+  return `<div class="usage-card usage-phone"><div class="usage-share-bar" role="img" aria-label="Share of tool calls by app">${bar}</div><ul class="usage-groups">${groups}<li class="usage-groups-all"><div class="usage-group-head"><span>All</span><b>${fmt(grand)}</b><small>100%</small></div></li></ul></div>`;
+}
+
 function pie(sums,grand,small){
+  if(small)return phoneBreakdown(sums,grand);
   // On phones the slice labels would be too small to read, so the pie is drawn bare and a list of apps goes under it.
   const w=small?470:680,h=470,r=small?225:195,cx=w/2,cy=h/2,share=n=>100*n/grand<0.5?'<1%':Math.round(100*n/grand)+'%';
   const ink=c=>{const v=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));return .299*v[0]+.587*v[1]+.114*v[2]>160?'#1d2b38':'#fff'};
