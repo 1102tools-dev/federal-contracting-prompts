@@ -32,9 +32,11 @@ assert not page.prompts,'prompt cards belong on /prompts, not the homepage'
 assert len(lib.prompts)==len(data['prompts'])
 for p in data['prompts']:assert lib.prompts[p['id']]==p['text'],p['id']
 for sec in data['sections']:assert sec['id'] in lib.ids,sec['id']
-# Old homepage links (/#prompts) land on the PDF guide section, which holds the id="prompts" anchor and the link to /prompts.
-guide=re.search(r'<section id="guide".*?</section>',home_html,re.S).group(0)
-assert 'id="prompts"' in guide and 'href="/prompts"' in guide,'homepage #prompts anchor must sit in the guide section with a link to /prompts'
+# Old homepage links (/#prompts) forward to /prompts; the homepage has no prompts section.
+assert '<section id="guide"' not in home_html and 'id="prompts"' not in home_html,'homepage must not hold a prompts or guide section'
+assert "if(h==='prompts'){location.replace('/prompts')" in home_html,'homepage must forward #prompts to /prompts'
+# The nav's PDF guide link (#guide) lands on the hero's PDF strip.
+assert re.search(r'<a class="bulk-dl-strip guide-strip" id="guide" href="/downloads/1102tools-prompt-guide\.pdf',home_html),'hero PDF strip must carry id="guide"'
 # Old /#<prompt or task id> links forward to /prompts: the homepage script lists every id, each exists on /prompts and none on the homepage.
 anchors=json.loads(re.search(r'var ids=(\[.*?\]);',home_html).group(1))
 assert set(anchors)=={p['id'] for p in data['prompts']}|{sec['id'] for sec in data['sections']},'redirect list out of date'
