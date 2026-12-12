@@ -209,5 +209,6 @@ nav a[aria-current="page"]{color:var(--green);font-weight:600}
 .why-records{margin:28px 0 0;font-size:14px}.why-records a{color:#7fe0b5}
 .prompts-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:28px}.prompts-links .button{gap:10px}
 .prompts-hero{padding-bottom:44px}
-/* Phones skip the Why section; the nav link to it goes too. */
-@media(max-width:680px){#why{display:none}nav a[href="#why"],nav a[href="/#why"]{display:none}}
+/* Phones skip the Why section and the homepage Local or Hosted comparison; the nav link to Why goes too.
+   The privacy page keeps its own Local or Hosted table. */
+@media(max-width:680px){#why,.home-runways{display:none}nav a[href="#why"],nav a[href="/#why"]{display:none}}
