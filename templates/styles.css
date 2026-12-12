@@ -217,4 +217,6 @@ nav a[aria-current="page"]{color:var(--green);font-weight:600}
 .hero-strips{display:grid;grid-auto-rows:1fr;gap:12px;max-width:530px;margin-top:24px}
 .hero-strips .bulk-dl-strip{min-height:76px}
 .hero-strips .bulk-dl-btn{min-width:108px;text-align:center}
-@media(min-width:951px){.hero{align-items:stretch}.hero-copy{display:flex;flex-direction:column}.hero-strips{margin-top:auto;padding-top:24px}}
+@media(min-width:951px){.hero{align-items:stretch}.hero-copy{display:flex;flex-direction:column}.hero-copy>.actions{margin-top:auto;max-width:530px}.hero-strips{margin-top:auto;padding-top:24px}}
+/* With two hero buttons the left column is shorter than the right; the spare height is split
+   evenly above the buttons and above the strips, so both columns still start and end together. */
