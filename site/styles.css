@@ -212,3 +212,5 @@ nav a[aria-current="page"]{color:var(--green);font-weight:600}
 /* Phones skip the Why section, the homepage Local or Hosted comparison and the guide's labor-rate video; the nav link to Why goes too.
    The privacy page keeps its own Local or Hosted table. */
 @media(max-width:680px){#why,.home-runways,.guide-video{display:none}nav a[href="#why"],nav a[href="/#why"]{display:none}}
+/* Hero: PDF guide strip, same look as the bulk download strip. */
+.guide-strip{max-width:530px;margin-top:20px}
