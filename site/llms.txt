@@ -6,7 +6,7 @@ No federal agency offers an official MCP server for these nine sources (checked 
 
 ## Start here
 
-- [Prompt library](https://1102tools.com/#prompts): 60 prompts organized into 14 task groups.
+- [Prompt library](https://1102tools.com/prompts): 60 prompts organized into 14 task groups.
 - [MCP setup](https://1102tools.com/#mcps): nine sources with client setup and API-key requirements.
 - Server pages, one per MCP server, with the hosted address, demo video, sample questions, matching prompts and setup links: [SAM.gov](https://1102tools.com/mcp/sam-gov) · [USAspending](https://1102tools.com/mcp/usaspending) · [GSA CALC+](https://1102tools.com/mcp/gsa-calc) · [BLS OEWS](https://1102tools.com/mcp/bls-oews) · [GSA Per Diem](https://1102tools.com/mcp/gsa-per-diem) · [eCFR](https://1102tools.com/mcp/ecfr) · [Federal Register](https://1102tools.com/mcp/federal-register) · [Regulations.gov](https://1102tools.com/mcp/regulations-gov) · [Acquisition.gov](https://1102tools.com/mcp/acquisition-gov).
 - [Structured prompt catalog](https://1102tools.com/prompts.json): stable prompt IDs, exact text, task categories, required MCP IDs, source setup URLs, and Claude and ChatGPT directory links.
@@ -275,19 +275,19 @@ Each release has a public record of its versions, fixes and test results. Releas
 
 ## Browse by task
 
-- [Combine sources](https://1102tools.com/#combination-plays): Use multiple MCPs to connect award history, company records, and pricing context.
-- [Find opportunities](https://1102tools.com/#catching-opportunities): Start with the requirement, deadline, and notice. Keep amendments and incomplete searches visible.
-- [Research competitors](https://1102tools.com/#competitor-intelligence): Confirm the recipient identity before comparing customers, awards, and subcontracting records.
-- [Track potential recompetes](https://1102tools.com/#recompete-radar): Award end dates identify research leads. They do not guarantee a new solicitation.
-- [Vet companies and find teammates](https://1102tools.com/#vetting-and-teaming): Use entity identifiers, registration records, and supporting evidence to build a useful shortlist.
-- [Understand a market](https://1102tools.com/#market-and-agency-intel): Keep fiscal years, amount fields, and geography consistent when comparing spending.
-- [Find the right codes](https://1102tools.com/#speaking-the-governments-codes): Use source references for NAICS, PSC, and size-standard research.
-- [Compare labor rates](https://1102tools.com/#gsa-calc): CALC+ rates are awarded ceilings. Compare like categories and disclose differences.
-- [Research wages](https://1102tools.com/#bls-oews): BLS wages describe a labor-market input. Show the occupation, location, and data year.
-- [Estimate travel](https://1102tools.com/#gsa-per-diem): Name the location and travel dates before using lodging or M&IE rates.
-- [Read the regulations](https://1102tools.com/#ecfr): Retrieve the relevant codified text and its source date; check completeness before quoting.
-- [Follow published changes](https://1102tools.com/#federal-register): Separate direct rulemaking documents from related mentions and background notices.
-- [Explore dockets and comments](https://1102tools.com/#regulationsgov): Make the docket, deadline, sample, and supporting documents clear.
-- [FAR Overhaul and deviations](https://1102tools.com/#far-overhaul-and-agency-deviations): Keep codified text, FAR Overhaul model text, and agency deviations separate, with source dates.
+- [Combine sources](https://1102tools.com/prompts#combination-plays): Use multiple MCPs to connect award history, company records, and pricing context.
+- [Find opportunities](https://1102tools.com/prompts#catching-opportunities): Start with the requirement, deadline, and notice. Keep amendments and incomplete searches visible.
+- [Research competitors](https://1102tools.com/prompts#competitor-intelligence): Confirm the recipient identity before comparing customers, awards, and subcontracting records.
+- [Track potential recompetes](https://1102tools.com/prompts#recompete-radar): Award end dates identify research leads. They do not guarantee a new solicitation.
+- [Vet companies and find teammates](https://1102tools.com/prompts#vetting-and-teaming): Use entity identifiers, registration records, and supporting evidence to build a useful shortlist.
+- [Understand a market](https://1102tools.com/prompts#market-and-agency-intel): Keep fiscal years, amount fields, and geography consistent when comparing spending.
+- [Find the right codes](https://1102tools.com/prompts#speaking-the-governments-codes): Use source references for NAICS, PSC, and size-standard research.
+- [Compare labor rates](https://1102tools.com/prompts#gsa-calc): CALC+ rates are awarded ceilings. Compare like categories and disclose differences.
+- [Research wages](https://1102tools.com/prompts#bls-oews): BLS wages describe a labor-market input. Show the occupation, location, and data year.
+- [Estimate travel](https://1102tools.com/prompts#gsa-per-diem): Name the location and travel dates before using lodging or M&IE rates.
+- [Read the regulations](https://1102tools.com/prompts#ecfr): Retrieve the relevant codified text and its source date; check completeness before quoting.
+- [Follow published changes](https://1102tools.com/prompts#federal-register): Separate direct rulemaking documents from related mentions and background notices.
+- [Explore dockets and comments](https://1102tools.com/prompts#regulationsgov): Make the docket, deadline, sample, and supporting documents clear.
+- [FAR Overhaul and deviations](https://1102tools.com/prompts#far-overhaul-and-agency-deviations): Keep codified text, FAR Overhaul model text, and agency deviations separate, with source dates.
 
 Updated December 9, 2026. Prompt edition: December 2026.

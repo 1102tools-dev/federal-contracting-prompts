@@ -79,7 +79,7 @@ def linklabel(p):return ' + '.join(f"[{SERVERS[x]['name']}]({SERVERS[x]['url']})
 def readme():
     lines=['# Federal contracting MCP prompts','',f"**{DATA['edition']} · Copy, paste, adapt.**",'',
     'Practical questions for federal opportunities, competitor research, teaming, pricing, and regulations, built for free, open-source MCP servers. Choose the work, install and connect the required MCPs, and replace the bracketed details.','',
-    '[Local setup guide]('+MR+'#local-setup) · [YouTube](https://www.youtube.com/@WhatAmericaBuysTV) · [Live usage](https://1102tools.com/usage)<br>\n[Browse on 1102tools.com](https://1102tools.com/#prompts) · [Download the printable guide](docs/1102tools-mcp-prompt-guide.pdf)<br>\n[SAM.gov Explorer (interactive dashboard)](https://1102tools.com/sam-explorer) · [Bulk SAM.gov download page](https://1102tools.com/sam-downloads)','',
+    '[Local setup guide]('+MR+'#local-setup) · [YouTube](https://www.youtube.com/@WhatAmericaBuysTV) · [Live usage](https://1102tools.com/usage)<br>\n[Browse on 1102tools.com](https://1102tools.com/prompts) · [Download the printable guide](docs/1102tools-mcp-prompt-guide.pdf)<br>\n[SAM.gov Explorer (interactive dashboard)](https://1102tools.com/sam-explorer) · [Bulk SAM.gov download page](https://1102tools.com/sam-downloads)','',
     '## Start here','','1. Choose a prompt and check its **Required MCPs** line.','2. Set up the required MCPs locally from their setup guides, or install the hosted versions from the Claude and ChatGPT directories. Configure any required API keys outside chat and confirm that your client can see the tools.','3. Replace the bracketed details, then ask your assistant to run the prompt. Check source links, dates, and missing information before using the results.','',
     f'The print guide and the online library contain the same {PROMPT_COUNT} prompts for all nine MCP sources. These examples describe available source tools; this edition is not a claim that every prompt has been re-run against live APIs.','',
     ]
@@ -188,7 +188,7 @@ def website(out,pdf,pages):
             if p['category']!=sec['id']:continue
             requirements_label='Required MCPs'
             chips=''.join(f'<span class="source-chip">{ESC(SERVERS[x]["name"])}</span>' for x in source_ids(p))
-            required=''.join(f'<a class="source-chip" href="#mcp-{x}" aria-label="{ESC(SERVERS[x]["name"])} MCP setup">{ESC(SERVERS[x]["name"])}</a>' for x in source_ids(p))
+            required=''.join(f'<a class="source-chip" href="/#mcp-{x}" aria-label="{ESC(SERVERS[x]["name"])} MCP setup">{ESC(SERVERS[x]["name"])}</a>' for x in source_ids(p))
             input_note=(edition_requirement(p)+' ' if edition_requirement(p) else '')+f'Install and connect {"both MCPs" if len(p["mcps"]) == 2 else "this MCP"} in your AI client before running this prompt. Select a source above for setup.'
             cards.append(f'<details class="prompt-card" id="{p["id"]}" data-task="{sec["id"]}" data-sources="{" ".join(source_ids(p))}"><summary><span class="prompt-name">{ESC(p["title"])}</span><span class="chips">{chips}</span></summary><div class="prompt-body"><div class="prompt-requirements"><div class="requirements-heading"><span class="requirements-label">{requirements_label}</span><span class="required-links">{required}</span></div><p>{input_note}</p></div><p class="prompt-text">{ESC(p["text"])}</p><div class="copy-row"><button class="copy-button" type="button" aria-label="Copy prompt: {ESC(p["title"],quote=True)}">Copy prompt</button><span class="prompt-code">{p["id"].upper()}</span></div></div></details>')
         groups.append(f'<section class="prompt-group" id="{sec["id"]}"><div class="group-heading"><span>{n:02}</span><h3>{ESC(sec["title"])}</h3></div><div class="prompt-grid">'+''.join(cards)+'</div></section>')
@@ -203,32 +203,23 @@ def website(out,pdf,pages):
             directory='<div class="directory-links">'+local_link+one_click+antigravity_link+'</div>'
         badges=card_badges(s)
         full_name=f'<p class="full-name">{ESC(FULL_NAMES[s["id"]])}</p>' if s['id'] in FULL_NAMES else ''
-        label,text,href,link=CARD_NOTES.get(s['id'],('','','',''))
-        note=f'<div class="card-note"><p class="card-note-label">{label}</p><p>{ESC(text)}</p>'+card_more(s['id'])+((f'<a href="{href}">{link} below <span aria-hidden="true">↓</span></a>' if href.startswith('#') else f'<a href="{href}">{link} <span aria-hidden="true">→</span></a>') if href else '')+'</div>' if label else ''
+        # Homepage cards carry no grey note boxes since Dec 12, 2026 (homepage trim); server pages keep CARD_NOTES and the full-edition note.
         rank=MOST_USED.get(s['id'])
         sash=f'<span class="rank-sash rank-{rank}">#{rank} most used</span>' if rank else ''
         access=ESC(s.get('card_access',s['access']))
         demo=f'<a class="demo-link" href="{s["demo"]}" aria-haspopup="dialog">Watch the demo ▶</a>' if s.get('demo') else ''
         demo=f'<div class="card-actions">{demo}<a class="learn-link" href="{page_url(s["id"])}" aria-label="Learn more about the {ESC(s["name"],quote=True)} MCP server">Learn more <span aria-hidden="true">→</span></a></div>'
-        if s.get('hosted_edition'):
-            he=s['hosted_edition']
-            full=(f'<div class="card-note"><p class="card-note-label">Full local version · free SAM.gov key</p>'
-                f'<p><strong>{s["proof"]["tools"]} tools</strong>. Live SAM.gov APIs, plus {ESC(s["full_edition_adds"])}.</p></div>')
-            proof_html=f'<ul class="card-proof"><li><strong>{he["tools"]}</strong> tools</li></ul>'
-        else:
-            full=''
-            proof_html=proof_list(s)
+        proof_html=f'<ul class="card-proof"><li><strong>{s["hosted_edition"]["tools"]}</strong> tools</li></ul>' if s.get('hosted_edition') else proof_list(s)
         if rank:
-            notes_block=f'<div class="ranked-notes">{note}{full}</div>' if (note and full) else (note or full)
-            main_col=f'<div class="ranked-main"><div class="badges">{badges}</div><h3>{ESC(s["name"])}</h3>{full_name}<p class="best-for"><span>Best for</span>{ESC(s["best_for"])}</p><p>{ESC(s["description"])}</p>{notes_block}</div>'
+            main_col=f'<div class="ranked-main"><div class="badges">{badges}</div><h3>{ESC(s["name"])}</h3>{full_name}<p class="best-for"><span>Best for</span>{ESC(s["best_for"])}</p><p>{ESC(s["description"])}</p></div>'
             side_col=f'<div class="ranked-side">{proof_html}<small>{access}</small>{directory}{demo}</div>'
             cards.append(f'<article class="server-card ranked" id="mcp-{s["id"]}">{sash}{main_col}{side_col}</article>')
         else:
-            head=f'<article class="server-card" id="mcp-{s["id"]}"><div class="badges">{badges}</div><h3>{ESC(s["name"])}</h3>{full_name}<p class="best-for"><span>Best for</span>{ESC(s["best_for"])}</p><p>{ESC(s["description"])}</p>{note}{full}'
+            head=f'<article class="server-card" id="mcp-{s["id"]}"><div class="badges">{badges}</div><h3>{ESC(s["name"])}</h3>{full_name}<p class="best-for"><span>Best for</span>{ESC(s["best_for"])}</p><p>{ESC(s["description"])}</p>'
             cards.append(head+f'{proof_html}<small>{access}</small>{directory}{demo}</article>')
     structured={"@context":"https://schema.org","@graph":[
         {"@type":"WebSite","@id":"https://1102tools.com/#website","url":"https://1102tools.com/","name":"1102tools","description":"Free, independent federal contracting MCP servers and practical prompts.","inLanguage":"en","publisher":{"@id":"https://1102tools.com/#organization"}},
-        {"@type":"CollectionPage","@id":"https://1102tools.com/#webpage","url":"https://1102tools.com/","name":"1102tools | Free federal contracting MCPs and prompts","description":f"{PROMPT_COUNT} prompts for nine free MCP sources. Directory installs need no 1102tools account or user API key. Install and connect the required MCPs before running a prompt.","isPartOf":{"@id":"https://1102tools.com/#website"},"dateModified":DATA['website_updated'],"inLanguage":"en","mainEntity":{"@type":"ItemList","numberOfItems":len(DATA['prompts']),"itemListElement":[{"@type":"ListItem","position":i,"item":{"@type":"CreativeWork","name":p['title'],"url":"https://1102tools.com/#"+p['id'],"description":requirement_text(p)+" "+p['text']}} for i,p in enumerate(DATA['prompts'],1)]}}]}
+        {"@type":"CollectionPage","@id":"https://1102tools.com/#webpage","url":"https://1102tools.com/","name":"1102tools | Free federal contracting MCPs and prompts","description":f"{PROMPT_COUNT} prompts for nine free MCP sources. Directory installs need no 1102tools account or user API key. Install and connect the required MCPs before running a prompt.","isPartOf":{"@id":"https://1102tools.com/#website"},"dateModified":DATA['website_updated'],"inLanguage":"en","mainEntity":{"@type":"ItemList","numberOfItems":len(DATA['prompts']),"itemListElement":[{"@type":"ListItem","position":i,"item":{"@type":"CreativeWork","name":p['title'],"url":"https://1102tools.com/prompts#"+p['id'],"description":requirement_text(p)+" "+p['text']}} for i,p in enumerate(DATA['prompts'],1)]}}]}
 
     published=[SERVERS[x] for x in SOURCE_ORDER if listed(SERVERS[x])]
     by_directory=[(label,[server['name'] for server in published if server['directories'][key]]) for key,label in DIRECTORIES]
@@ -267,11 +258,14 @@ def website(out,pdf,pages):
         'DIRECTORY_COUNT':' + '.join(str(len(found)) for found in st['directory'].values() if found),
         'DIRECTORY_SENTENCE':' '.join(f"{number_word(len(found))} {'server' if len(found)==1 else 'servers'} in {label}'s directory." for label,found in st['directory'].items() if found)
             +''.join(f" The rest are planned for {label}." for label,found in st['directory'].items() if found and len(found)<st['servers']),
-        'RELEASE_VALIDATION':ESC(DATA.get('release_validation',{}).get('summary',''))}
+        'RELEASE_VALIDATION':ESC(DATA.get('release_validation',{}).get('summary','')),
+        # Old homepage links to a prompt or task group (/#p01, /#ecfr) forward to /prompts; ids that exist on the homepage stay put.
+        'PROMPT_ANCHORS':json.dumps([p['id'] for p in DATA['prompts']]+[sec['id'] for sec in DATA['sections']])}
     template=(ROOT/'templates/index.html').read_text()
     for k,v in replacements.items():template=template.replace('{{'+k+'}}',v)
     assert '{{' not in template
     (out/'index.html').write_text(template)
+    prompts_page(out,replacements)
     privacy_page(out,replacements['CSS_VERSION'])
     usage_page(out,replacements['CSS_VERSION'])
     server_pages(out,replacements['CSS_VERSION'])
@@ -280,14 +274,14 @@ def website(out,pdf,pages):
     (out/'.well-known').mkdir(exist_ok=True);shutil.copy2(ROOT/'templates/mcp-registry-auth',out/'.well-known/mcp-registry-auth')
     (out/'favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#007a59"/><text x="32" y="41" text-anchor="middle" font-family="monospace" font-size="30" font-weight="bold" fill="white">02</text></svg>')
     (out/'_headers').write_text('/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Cache-Control: public, max-age=0, must-revalidate\n/downloads/*\n  Content-Disposition: inline\n/downloads/1102tools-prompt-guide.pdf\n  Content-Disposition: inline\n  Cache-Control: public, max-age=0, must-revalidate\n')
-    (out/'_redirects').write_text('/tools /#mcps 302\n/tools.html /#mcps 302\n/setup /#mcps 302\n/setup.html /#mcps 302\n/examples /#prompts 302\n/examples.html /#prompts 302\n/about / 302\n/about.html / 302\n/install /#mcps 302\n/downloads/1102tools-mcp-prompt-guide.pdf /downloads/1102tools-prompt-guide.pdf 302\n/downloads/1102tools-agent-setup-guide.pdf /#guide 302\n/downloads/1102tools-universal-setup-guide.pdf /#mcps 302\n/.well-known/agent-skills/* /retired-content 302\n/compare / 301\n/compare.html / 301\n')
+    (out/'_redirects').write_text('/tools /#mcps 302\n/tools.html /#mcps 302\n/setup /#mcps 302\n/setup.html /#mcps 302\n/examples /prompts 302\n/examples.html /prompts 302\n/about / 302\n/about.html / 302\n/install /#mcps 302\n/downloads/1102tools-mcp-prompt-guide.pdf /downloads/1102tools-prompt-guide.pdf 302\n/downloads/1102tools-agent-setup-guide.pdf /#guide 302\n/downloads/1102tools-universal-setup-guide.pdf /#mcps 302\n/.well-known/agent-skills/* /retired-content 302\n/compare / 301\n/compare.html / 301\n')
     (out/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: https://1102tools.com/sitemap.xml\n')
     dates=lastmods(out);dates['/sam-explorer']='2026-12-10';dates['/sam-downloads']='2026-12-11';(out/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>https://1102tools.com{url}</loc><lastmod>{d}</lastmod></url>' for url,d in dates.items())+'</urlset>')
     (out/(INDEXNOW_KEY+'.txt')).write_text(INDEXNOW_KEY)
     llms=['# 1102tools','', '> Free, open-source MCP servers and prompts for winning federal contracts: find opportunities, research incumbents and competitors, track recompetes, benchmark labor rates and read the FAR, right inside Claude, ChatGPT, or Google Antigravity (Gemini). Built by a federal contracting officer.','',
         f"No federal agency offers an official MCP server for these nine sources (checked October 29, 2026). The 1102tools servers are free, need no account or user API key when hosted, are listed in the Claude directory ({len(st['directory']['Claude'])} of 9) and the ChatGPT directory ({len(st['directory']['ChatGPT'])} of 9), and work today in Google Antigravity (Gemini) using their hosted URLs. Submissions are pending for the Muse, Grok, and Gemini directories and the Antigravity Marketplace.",'',
         '## Start here','',
-        f'- [Prompt library](https://1102tools.com/#prompts): {PROMPT_COUNT} prompts organized into {len(DATA["sections"])} task groups.',
+        f'- [Prompt library](https://1102tools.com/prompts): {PROMPT_COUNT} prompts organized into {len(DATA["sections"])} task groups.',
         '- [MCP setup](https://1102tools.com/#mcps): nine sources with client setup and API-key requirements.',
         '- Server pages, one per MCP server, with the hosted address, demo video, sample questions, matching prompts and setup links: '+' · '.join(f"[{SERVERS[sid]['name']}](https://1102tools.com{page_url(sid)})" for sid in SOURCE_ORDER)+'.',
         '- [Structured prompt catalog](https://1102tools.com/prompts.json): stable prompt IDs, exact text, task categories, required MCP IDs, source setup URLs, and Claude and ChatGPT directory links.',
@@ -344,7 +338,7 @@ def website(out,pdf,pages):
         if server.get('hosted_edition'):
             he=server['hosted_edition'];llms.append(f"  The directory edition is hosted and keyless, with {he['tools']} tools for {he['summary']}, built from {he['source']}."+(' Coming soon to the '+series(pending)+(' directories.' if len(pending)>1 else ' directory.') if pending else '')+f" The full local edition ({server['proof']['tools']} tools) adds {server['full_edition_adds']}.")
     llms+=['','## Browse by task','']
-    for section in DATA['sections']:llms.append('- ['+section['title']+'](https://1102tools.com/#'+section['id']+'): '+section['intro'])
+    for section in DATA['sections']:llms.append('- ['+section['title']+'](https://1102tools.com/prompts#'+section['id']+'): '+section['intro'])
     llms+=['','Updated '+date.fromisoformat(DATA['website_updated']).strftime('%B %-d, %Y')+'. Prompt edition: '+DATA['edition']+'.','']
     (out/'llms.txt').write_text('\n'.join(llms))
     (out/'404.html').write_text('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page unavailable | 1102tools</title><link rel="stylesheet" href="/styles.css"></head><body><main class="wrap" style="padding-block:100px"><a class="brand" href="/">1102<span>tools</span></a><h1 style="margin-top:60px;font-size:48px">This page is no longer available.</h1><p>Find the current MCP servers, prompts, and printable guide on the homepage.</p><a class="button primary" href="/">Open 1102tools</a></main></body></html>')
@@ -497,6 +491,17 @@ def home_table(swaps):
         table=table.replace(old,new)
     return table
 
+def prompts_page(out,values):
+    """The prompt library at /prompts (moved off the homepage Dec 12, 2026). Search, filters and copy buttons come from app.js."""
+    structured={"@context":"https://schema.org","@type":"CollectionPage","@id":"https://1102tools.com/prompts#webpage","url":"https://1102tools.com/prompts","name":"1102tools prompt library",
+        "description":f"{PROMPT_COUNT} federal contracting prompts for nine free MCP sources, organized by task. Install and connect the required MCPs before running a prompt.",
+        "isPartOf":{"@id":"https://1102tools.com/#website"},"dateModified":DATA['website_updated'],"inLanguage":"en",
+        "mainEntity":{"@type":"ItemList","numberOfItems":len(DATA['prompts']),"itemListElement":[{"@type":"ListItem","position":i,"name":p['title'],"url":"https://1102tools.com/prompts#"+p['id']} for i,p in enumerate(DATA['prompts'],1)]}}
+    page=(ROOT/'templates/prompts.html').read_text()
+    for k,v in {**values,'STRUCTURED_DATA':json.dumps(structured,ensure_ascii=False).replace('<','\\u003c')}.items():page=page.replace('{{'+k+'}}',v)
+    assert '{{' not in page
+    (out/'prompts.html').write_text(page)
+
 def privacy_page(out,css_version):
     structured={"@context":"https://schema.org","@type":"WebPage","@id":"https://1102tools.com/privacy#webpage","url":"https://1102tools.com/privacy","name":"1102tools privacy","description":"How 1102tools handles data: no accounts, cookies, ads or tracking; IP addresses aren't kept and searches aren't logged.","isPartOf":{"@id":"https://1102tools.com/#website"},"inLanguage":"en"}
     links=''.join(f'<li><a href="https://{HOSTS[sid]}.1102tools.com/privacy">{ESC(SERVERS[sid]["name"])}</a></li>' for sid in SOURCE_ORDER)
@@ -556,7 +561,7 @@ def server_pages(out,css_version):
             f'<a href="https://{HOSTS[sid]}.1102tools.com/privacy">{ESC(name)} privacy notice</a>']
         uses=[p for p in DATA['prompts'] if sid in p['mcps']]
         prompts=(f'<h3>Prompts from the library</h3><p>{len(uses)} of the {PROMPT_COUNT} 1102tools prompts use {ESC(name)}.</p><ul class="prompt-links">'
-            +''.join(f'<li><a href="/#{p["id"]}">{ESC(p["title"])}</a></li>' for p in uses)+'</ul>') if uses else ''
+            +''.join(f'<li><a href="/prompts#{p["id"]}">{ESC(p["title"])}</a></li>' for p in uses)+'</ul>') if uses else ''
         notes=[]
         if sid in CARD_NOTES:
             label,text,href,link=CARD_NOTES[sid]
@@ -620,7 +625,7 @@ CHECK=False
 def lastmods(out):
     stored=json.loads((ROOT/'catalog/lastmod.json').read_text());today=date.today().isoformat()
     text=lambda f:re.sub(r'\?v=[0-9a-f]{12}','',f.read_text()) if f.exists() else None
-    pages={'/':'index.html','/privacy':'privacy.html','/usage':'usage.html',**{page_url(sid):page_url(sid)[1:]+'.html' for sid in CARD_ORDER}}
+    pages={'/':'index.html','/prompts':'prompts.html','/privacy':'privacy.html','/usage':'usage.html',**{page_url(sid):page_url(sid)[1:]+'.html' for sid in CARD_ORDER}}
     return {url:stored.get(url,today) if CHECK or text(out/f)==text(ROOT/'site'/f) else today for url,f in pages.items()}
 def build(out):
     out.mkdir(parents=True,exist_ok=True)

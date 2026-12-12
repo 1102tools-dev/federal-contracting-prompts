@@ -202,3 +202,12 @@ nav a[aria-current="page"]{color:var(--green);font-weight:600}
 .server-card.ranked .ranked-side>small{margin:0 0 10px;display:block}
 .server-card.ranked .ranked-side .directory-links{margin-top:0;margin-bottom:14px}
 @media(max-width:960px){.server-card.ranked{grid-template-columns:1fr;gap:18px;padding:22px 20px}.server-card.ranked .badges{padding-right:64px}.server-card.ranked .ranked-notes{grid-template-columns:1fr}.server-card.ranked .ranked-side{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-right:0;padding-top:16px}}
+/* Homepage trim (Dec 12, 2026): the prompt library lives at /prompts; the PDF guide section holds the old #prompts anchor */
+.guide-section{position:relative}.guide-section>.anchor{position:absolute;top:0}
+.guide-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}.guide-actions .button{gap:10px;white-space:nowrap}
+.guide-actions .button:not(.primary){background:#fff;color:var(--green);border-color:#bedaca}.guide-actions .button:not(.primary):hover{background:#e4f1e9}
+.why-records{margin:28px 0 0;font-size:14px}.why-records a{color:#7fe0b5}
+.prompts-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:28px}.prompts-links .button{gap:10px}
+.prompts-hero{padding-bottom:44px}
+/* Phones skip the Why section; the nav link to it goes too. */
+@media(max-width:680px){#why{display:none}nav a[href="#why"],nav a[href="/#why"]{display:none}}
