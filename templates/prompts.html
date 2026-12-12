@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prompt library | 1102tools</title>
+<meta name="description" content="{{PROMPT_COUNT}} federal contracting prompts for nine free MCP sources, organized by task. Search by task or source, check the required MCPs, then copy a prompt.">
+<meta name="theme-color" content="#fcfdfb"><link rel="canonical" href="https://1102tools.com/prompts">
+<meta property="og:title" content="1102tools prompt library"><meta property="og:description" content="{{PROMPT_COUNT}} federal contracting prompts for nine free MCP sources, organized by task."><meta property="og:type" content="website"><meta property="og:url" content="https://1102tools.com/prompts">
+<meta property="og:site_name" content="1102tools"><meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="1102tools prompt library"><meta name="twitter:description" content="{{PROMPT_COUNT}} federal contracting prompts for nine free MCP sources, organized by task.">
+<link rel="alternate" type="application/json" href="/prompts.json" title="Structured prompt catalog">
+<script type="application/ld+json">{{STRUCTURED_DATA}}</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css?v={{CSS_VERSION}}"><script defer src="/app.js?v={{CSS_VERSION}}"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="navwrap"><a class="brand" href="/" aria-label="1102tools home">1102<span>tools</span></a><nav aria-label="Main navigation"><a href="/prompts" aria-current="page">Prompts</a><a href="/#mcps">MCPs</a><a href="/#why"><span class="nav-long">Why 1102tools</span><span class="nav-short">Why</span></a><a class="navrepo" href="https://github.com/1102tools-dev/federal-contracting-mcps">GitHub <span aria-hidden="true">↗</span></a></nav></div></header>
+<main id="main">
+<section class="wrap compare-hero prompts-hero"><p class="eyebrow">THE PROMPT LIBRARY</p><h1>What are you<br><em>working on?</em></h1><p class="intro">Browse by task or source. Open a prompt, check its required MCPs, then copy it and replace the bracketed details. Hosted SAM.gov covers active and 6-year archived opportunities (with daily edit tracking), public registration and certification codes, and exclusions. Entity records are monthly snapshots; confirm current registration on SAM.gov. Opted-out entities are not included in the hosted public mirror. Local full is needed for live API details, certification dates, reps and certs, and integrity records. Check each prompt&#39;s edition note.</p><div class="prompts-links"><a class="button primary" href="/downloads/1102tools-prompt-guide.pdf?v={{PDF_VERSION}}">Download the PDF <span aria-hidden="true">↓</span></a><a class="textlink" href="https://github.com/1102tools-dev/federal-contracting-prompts">Read on GitHub ↗</a></div></section>
+<section class="library wrap" aria-label="Prompt library">
+<div class="filters"><div class="searchfield"><label for="search">Search prompts</label><input id="search" type="search" placeholder="Try teaming, recompetes, wages…" autocomplete="off"></div><div><label for="task">Task</label><select id="task"><option value="">All tasks</option>{{TASK_OPTIONS}}</select></div><div><label for="source">MCP source</label><select id="source"><option value="">All sources</option>{{SOURCE_OPTIONS}}</select></div><button id="reset" class="reset" type="button">Clear filters</button></div>
+<p id="result-count" class="count" role="status" aria-live="polite">{{PROMPT_COUNT}} prompts</p><p id="no-results" hidden>No prompts match these filters. Try a broader search or clear the filters.</p>
+<div id="prompt-groups">{{PROMPT_GROUPS}}</div><noscript><p>All prompts are available below. Search, filtering, and copy buttons require JavaScript; you can select and copy any prompt directly.</p></noscript>
+</section>
+</main><footer><div class="wrap"><a class="brand" href="/">1102<span>tools</span></a><p>Independently developed and not affiliated with or endorsed by any federal agency.</p><div><a href="https://github.com/1102tools-dev/federal-contracting-prompts">Prompts</a><a href="https://github.com/1102tools-dev/federal-contracting-mcps">MCPs</a><a href="/privacy">Privacy</a><a href="https://kthq.org/">More free tools: KTHQ ↗</a></div></div></footer>
+</body>
+</html>
