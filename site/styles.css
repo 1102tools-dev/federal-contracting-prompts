@@ -235,3 +235,6 @@ nav a[aria-current="page"]{color:var(--green);font-weight:600}
 .usage-group-apps b{font-weight:600;color:#213647}
 .usage-groups .usage-groups-all{--u:#213647;background:transparent;box-shadow:none;border-left-color:#c9d4de}
 
+
+/* Phone footer: links and disclaimer centered. */
+@media(max-width:680px){footer .wrap{justify-content:center;text-align:center}footer .wrap>div{justify-content:center;width:100%}footer p{text-align:center}}
