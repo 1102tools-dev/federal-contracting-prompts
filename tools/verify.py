@@ -67,7 +67,7 @@ for name,pg in (('index.html',page),('prompts.html',lib)):
   check_site_link(name,link,pg)
   if link.startswith('https://'):assert link in APPROVED or link in {url for s in data['servers'] for url in s.get('directories',{}).values() if url} or link in {s['demo'] for s in data['servers'] if s.get('demo')} or link.startswith(('https://github.com/1102tools-dev/federal-contracting-prompts','https://github.com/1102tools-dev/federal-contracting-mcps')),(name,link)
   else:assert link.startswith(('#','/')),(name,link)
-assert '/prompts' in page.links,'homepage links to /prompts'
+# The homepage no longer links to /prompts (James's call, Dec 12, 2026); the page is reached from server pages and GitHub.
 # One page per server under /mcp/, each linked from its card.
 server_files=sorted((ROOT/'site/mcp').glob('*.html'))
 assert len(server_files)==len(data['servers']),'one page per server'
