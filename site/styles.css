@@ -220,3 +220,18 @@ nav a[aria-current="page"]{color:var(--green);font-weight:600}
 @media(min-width:951px){.hero{align-items:stretch}.hero-copy{display:flex;flex-direction:column}.hero-copy>.actions{margin-top:auto;max-width:530px}.hero-strips{margin-top:auto;padding-top:24px}}
 /* With two hero buttons the left column is shorter than the right; the spare height is split
    evenly above the buttons and above the strips, so both columns still start and end together. */
+/* Usage page on phones: one share bar and a grouped list (company, then its apps) in place of the pie. */
+.usage-phone{padding:18px 18px 10px}
+.usage-share-bar{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px;margin-bottom:16px;background:#e3eaf0}
+.usage-share-bar i{display:block;min-width:3px}
+.usage-groups{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.usage-groups li{padding:12px 14px;border-left:5px solid var(--u);border-radius:10px;background:#fff;box-shadow:0 1px 4px rgba(33,54,71,.06)}
+.usage-group-head{display:grid;grid-template-columns:1fr auto 44px;align-items:baseline;gap:10px}
+.usage-group-head span{font-size:15px;font-weight:650}
+.usage-group-head b{font-size:20px;color:var(--u)}
+.usage-group-head small{text-align:right;font-size:13px;color:#617184}
+.usage-group-apps{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px;font-size:13px;color:#617184}
+.usage-group-apps i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:0}
+.usage-group-apps b{font-weight:600;color:#213647}
+.usage-groups .usage-groups-all{--u:#213647;background:transparent;box-shadow:none;border-left-color:#c9d4de}
+
